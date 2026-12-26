@@ -92,6 +92,10 @@ class CollectionFileListLiveData(
                 break
             }
         }
+        if (collection == FileCollection.RECENT) {
+            // The media store may have outdated times.
+            files.sortByDescending { it.attributes.lastModifiedTime().toMillis() }
+        }
         return files
     }
 

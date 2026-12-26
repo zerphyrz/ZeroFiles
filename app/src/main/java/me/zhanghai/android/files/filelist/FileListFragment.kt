@@ -634,7 +634,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun onFileListChanged(stateful: Stateful<List<FileItem>>) {
-        val files = stateful.value
+        val files = stateful.value?.let { getVisibleFiles(it) }
         val isSearching = viewModel.searchState.isSearching
         when {
             stateful is Failure -> binding.toolbar.setSubtitle(R.string.error)
@@ -774,18 +774,22 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun onShowHiddenFilesChanged(showHiddenFiles: Boolean) {
-        updateAdapterFileList()
+        onFileListChanged(viewModel.fileListStateful)
+        // Item counts of directories depend on this as well.
+        adapter.invalidateItems()
         updateShowHiddenFilesMenuItem()
     }
 
-    private fun updateAdapterFileList() {
-        var files = viewModel.fileListStateful.value ?: return
-        if (!Settings.FILE_LIST_SHOW_HIDDEN_FILES.valueCompat) {
-            val isHiddenCollection = viewModel.collection == FileCollection.HIDDEN
-            files = files.filterNot {
-                !isHiddenCollection && (it.isHidden || it.path in HiddenPaths)
-            }
+    private fun getVisibleFiles(files: List<FileItem>): List<FileItem> =
+        if (Settings.FILE_LIST_SHOW_HIDDEN_FILES.valueCompat ||
+            viewModel.collection == FileCollection.HIDDEN) {
+            files
+        } else {
+            files.filterNot { it.isHidden || it.path in HiddenPaths }
         }
+
+    private fun updateAdapterFileList() {
+        val files = getVisibleFiles(viewModel.fileListStateful.value ?: return)
         // Recent files are already sorted, just like search results.
         adapter.replaceListAndIsSearching(
             files, viewModel.searchState.isSearching ||
@@ -797,7 +801,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         if (viewModel.collection == FileCollection.HIDDEN) {
             viewModel.reload()
         } else {
-            updateAdapterFileList()
+            onFileListChanged(viewModel.fileListStateful)
         }
     }
 

@@ -8,6 +8,7 @@ package me.zhanghai.android.files.navigation
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.WindowInsets
 import androidx.annotation.AttrRes
@@ -17,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.util.activity
 import me.zhanghai.android.files.util.displayWidth
+import me.zhanghai.android.files.util.getColorByAttr
 import me.zhanghai.android.files.util.getDimensionPixelSize
 import me.zhanghai.android.files.util.getDimensionPixelSizeByAttr
 import me.zhanghai.android.files.util.getDrawableByAttr
@@ -30,6 +32,10 @@ class NavigationRecyclerView : RecyclerView {
         context.getDimensionPixelSizeByAttr(androidx.appcompat.R.attr.actionBarSize)
     private val maxWidth = context.getDimensionPixelSize(R.dimen.navigation_max_width)
     private var scrim = context.getDrawableByAttr(android.R.attr.statusBarColor)
+
+    private val insetPaint = Paint().apply {
+        color = context.getColorByAttr(R.attr.colorAppBarSurface)
+    }
 
     private var insetStart = 0
     private var insetTop = 0
@@ -100,6 +106,11 @@ class NavigationRecyclerView : RecyclerView {
         if (context.activity!!.window.statusBarColor == Color.TRANSPARENT) {
             canvas.withSave {
                 canvas.translate(scrollX.toFloat(), scrollY.toFloat())
+                // Keep the status bar readable once the header is scrolled away.
+                val headerBottom = findViewHolderForAdapterPosition(0)?.itemView?.bottom ?: 0
+                if (headerBottom <= insetTop) {
+                    canvas.drawRect(0f, 0f, width.toFloat(), insetTop.toFloat(), insetPaint)
+                }
                 scrim.setBounds(0, 0, width, insetTop)
                 scrim.draw(canvas)
             }

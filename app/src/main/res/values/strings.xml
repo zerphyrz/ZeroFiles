@@ -731,10 +731,10 @@
     <string name="settings_theme_color_title">Theme color</string>
     <string name="settings_theme_color_summary">Color used to tint widgets and other UI details</string>
     <string name="settings_night_mode_title">Night mode</string>
-    <string-array name="settings_night_mode_entries">
+    <string-array name="settings_theme_entries">
         <item>Follow system</item>
-        <item>Off</item>
-        <item>On</item>
+        <item>Light</item>
+        <item>Dark</item>
         <item>Based on time</item>
         <item>Based on battery saver</item>
     </string-array>
@@ -816,8 +816,8 @@
     <string name="trash_title">Trash Bin</string>
     <string name="trash_empty">Trash is empty</string>
     <string name="trash_move_title">Move to trash?</string>
-    <string name="trash_move">Move to trash</string>
-    <string name="trash_delete_permanently">Delete permanently</string>
+    <string name="trash_move">Move</string>
+    <string name="trash_delete_permanently">Delete forever</string>
     <plurals name="trash_move_message_format">
         <item quantity="one">%1$d item will be moved to the trash bin.</item>
         <item quantity="other">%1$d items will be moved to the trash bin.</item>
