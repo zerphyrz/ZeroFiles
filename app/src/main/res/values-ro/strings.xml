@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Închide</string>
     <string name="copy">Copiază</string>
@@ -285,7 +284,6 @@
     <string name="file_create_file_title">Fișier nou</string>
     <string name="file_create_directory_title">Dosar nou</string>
 
-    <string name="file_list_title">Fișiere</string>
     <plurals name="file_list_subtitle_directory_count_format">
         <item quantity="one">%1$,d dosar</item>
         <item quantity="few">%1$,d dosare</item>
@@ -507,19 +505,6 @@
     <string name="storage_edit_smb_server_add">Adaugă</string>
     <string name="navigation_storage_subtitle_format">%1$s liber din %2$s</string>
     <string name="navigation_add_storage">Adăugare stocare…</string>
-    <string name="navigation_standard_directory_alarms">Alarme</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Documente</string>
-    <string name="navigation_standard_directory_downloads">Descărcări</string>
-    <string name="navigation_standard_directory_movies">Filme</string>
-    <string name="navigation_standard_directory_music">Muzică</string>
-    <string name="navigation_standard_directory_notifications">Notificări</string>
-    <string name="navigation_standard_directory_pictures">Imagini</string>
-    <string name="navigation_standard_directory_podcasts">Podcasturi</string>
-    <string name="navigation_standard_directory_ringtones">Tonuri de apel</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Dosar cu marcaje</string>
     <string name="navigation_edit_bookmark_directory_name">Nume</string>
     <string name="navigation_edit_bookmark_directory_path">Cale</string>
@@ -553,11 +538,7 @@
     <string name="ftp_server_home_directory_title">Dosar rădăcină</string>
     <string name="ftp_server_writable_title">Permite scrierea</string>
     <string name="settings_title">Setări</string>
-    <string name="settings_interface_title">Interfață</string>
     <string name="settings_locale_title">Limbă</string>
-    <string name="settings_theme_color_title">Culoarea temei</string>
-    <string name="settings_theme_color_summary">Culoarea ce apare cel mai frecvent în aplicație</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Mod de noapte</string>
     <string-array name="settings_night_mode_entries">
         <item>Urmează sistemul</item>
@@ -575,11 +556,7 @@
         <item>Elipsizează finalul</item>
         <item>Marcaj</item>
     </string-array>
-    <string name="settings_behavior_title">Comportament</string>
     <string name="settings_default_directory_title">Dosar implicit</string>
-    <string name="settings_standard_directories_title">Dosare standard</string>
-    <string name="settings_standard_directories_summary_empty">Dosarele standard nu sunt pornite</string>
-    <string name="settings_bookmark_directory_screenshots">Captură de ecran</string>
     <string name="settings_bookmark_directories_title">Dosare cu marcaje</string>
     <string name="settings_bookmark_directories_summary_empty">Nu există dosare cu marcaje</string>
     <string name="settings_root_strategy_title">Mod de acces root</string>
@@ -607,9 +584,11 @@
     <string name="about_version_title">Versiune</string>
     <string name="about_github_title">Vizualizează pe GitHub</string>
     <string name="about_licenses_title">Licențe</string>
-    <string name="about_privacy_policy_title">Politică de Confidențialitate</string>
     <string name="about_author_title">Autor</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Urmărește pe GitHub</string>
-    <string name="about_author_twitter_title">Urmărește pe Twitter</string>
+    <string name="shortcut_downloads_title">Descărcări</string>
+    <string name="bookmark_downloads">Descărcări</string>
+    <string name="collection_documents">Documente</string>
+    <string name="collection_music">Muzică</string>
 </resources>

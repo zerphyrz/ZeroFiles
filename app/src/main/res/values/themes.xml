@@ -24,6 +24,8 @@
 
         <item name="colorPrimary">@color/color_primary</item>
         <item name="colorPrimaryVariant">?colorPrimary</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="toolbarStyle">@style/Widget.MaterialFiles.Toolbar</item>
         <item name="colorSecondary">?colorPrimary</item>
         <item name="colorOnSecondary">?colorOnPrimary</item>
         <item name="colorSecondaryVariant">?colorSecondary</item>
@@ -31,7 +33,6 @@
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MaterialFiles.MediumComponent</item>
         <item name="buttonBarButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Dialog</item>
         <item name="materialCardViewStyle">@style/Widget.MaterialFiles.CardView</item>
-        <item name="navigationViewStyle">@style/Widget.MaterialFiles.NavigationView</item>
         <item name="switchPreferenceCompatStyle">@style/Preference.MaterialFiles.SwitchPreferenceCompat</item>
         <item name="textInputStyle">?textInputOutlinedStyle</item>
         <item name="minTouchTargetSize">0dp</item>
@@ -75,6 +76,8 @@
 
         <item name="colorPrimary">@color/color_primary_dark</item>
         <item name="colorPrimaryVariant">?colorPrimary</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="toolbarStyle">@style/Widget.MaterialFiles.Toolbar</item>
         <item name="colorSecondary">?colorPrimary</item>
         <item name="colorOnSecondary">?colorOnPrimary</item>
         <item name="colorSecondaryVariant">?colorSecondary</item>
@@ -82,7 +85,6 @@
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MaterialFiles.MediumComponent</item>
         <item name="buttonBarButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Dialog</item>
         <item name="materialCardViewStyle">@style/Widget.MaterialFiles.CardView</item>
-        <item name="navigationViewStyle">@style/Widget.MaterialFiles.NavigationView</item>
         <item name="switchPreferenceCompatStyle">@style/Preference.MaterialFiles.SwitchPreferenceCompat</item>
         <item name="textInputStyle">?textInputOutlinedStyle</item>
         <item name="minTouchTargetSize">0dp</item>

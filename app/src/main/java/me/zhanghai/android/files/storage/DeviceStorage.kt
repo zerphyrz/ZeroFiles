@@ -13,7 +13,6 @@ import java8.nio.file.Path
 import java8.nio.file.Paths
 import kotlinx.parcelize.Parcelize
 import me.zhanghai.android.files.R
-import me.zhanghai.android.files.compat.getDescriptionCompat
 import me.zhanghai.android.files.compat.isPrimaryCompat
 import me.zhanghai.android.files.compat.pathCompat
 import me.zhanghai.android.files.util.createIntent
@@ -53,7 +52,7 @@ data class FileSystemRoot(
 
     override val iconRes: Int
         @DrawableRes
-        get() = R.drawable.device_icon_white_24dp
+        get() = R.drawable.lock_icon_white_24dp
 
     override fun getDefaultName(context: Context): String =
         context.getString(R.string.storage_file_system_root_title)
@@ -76,10 +75,10 @@ data class PrimaryStorageVolume(
 
     override val iconRes: Int
         @DrawableRes
-        get() = R.drawable.sd_card_icon_white_24dp
+        get() = R.drawable.device_icon_white_24dp
 
     override fun getDefaultName(context: Context): String =
-        storageVolume.getDescriptionCompat(context)
+        context.getString(R.string.storage_primary_volume_title)
 
     override val linuxPath: String
         get() = storageVolume.pathCompat

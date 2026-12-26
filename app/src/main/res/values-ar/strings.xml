@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">ملفات ماتيريال</string>
 
     <string name="close">أغلِق</string>
     <string name="copy">انسخ</string>
@@ -358,7 +357,6 @@
     <string name="file_create_file_title">ملف جديد</string>
     <string name="file_create_directory_title">مجلد جديد</string>
 
-    <string name="file_list_title">ملفات</string>
     <plurals name="file_list_title_open_file">
         <item quantity="zero">حدّد ملف</item>
         <item quantity="one">حدّد ملف</item>
@@ -682,19 +680,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s خالي من %2$s</string>
     <string name="navigation_add_storage">أضف وحدة تخزين…</string>
-    <string name="navigation_standard_directory_alarms">المنبه</string>
-    <string name="navigation_standard_directory_dcim">الكاميرا</string>
-    <string name="navigation_standard_directory_documents">المستندات</string>
-    <string name="navigation_standard_directory_downloads">التنزيلات</string>
-    <string name="navigation_standard_directory_movies">الأفلام</string>
-    <string name="navigation_standard_directory_music">الموسيقى</string>
-    <string name="navigation_standard_directory_notifications">الإشعارات</string>
-    <string name="navigation_standard_directory_pictures">الصور</string>
-    <string name="navigation_standard_directory_podcasts">المدونة الصوتية /بودكاست</string>
-    <string name="navigation_standard_directory_ringtones">النغمات</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">مجلد الإشارات المرجعية</string>
     <string name="navigation_edit_bookmark_directory_name">الاسم</string>
     <string name="navigation_edit_bookmark_directory_path">المسار</string>
@@ -734,11 +719,7 @@
     <string name="ftp_server_home_directory_title">المجلد الرئيسي</string>
     <string name="ftp_server_writable_title">اسمح بالكتابة</string>
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_interface_title">واجهة المستخدم</string>
     <string name="settings_locale_title">لغة</string>
-    <string name="settings_theme_color_title">لون السمة</string>
-    <string name="settings_theme_color_summary">اللون الذي يظهر بشكل متكرر في التطبيق</string>
-    <string name="settings_material_design_3_title">تصميم ماتيريال 3</string>
     <string name="settings_night_mode_title">الوضع الليلي</string>
     <string-array name="settings_night_mode_entries">
         <item>اتبع النظام</item>
@@ -756,11 +737,7 @@
         <item>قلل من النهاية</item>
         <item>شاشة اسمية</item>
     </string-array>
-    <string name="settings_behavior_title">السلوك</string>
     <string name="settings_default_directory_title">المجلد الإفتراضى</string>
-    <string name="settings_standard_directories_title">المجلدات الأساسية</string>
-    <string name="settings_standard_directories_summary_empty">لم يتم تفعيل المجلدات الأساسية</string>
-    <string name="settings_bookmark_directory_screenshots">لقطات الشاشة</string>
     <string name="settings_bookmark_directories_title">مجلدات الإشارات المرجعية</string>
     <string name="settings_bookmark_directories_summary_empty">لا توجد مجلدات الإشارات المرجعية</string>
     <string name="settings_root_strategy_title">وضع الجذر</string>
@@ -792,9 +769,11 @@
     <string name="about_version_title">الإصدار</string>
     <string name="about_github_title">اعرض على GitHub</string>
     <string name="about_licenses_title">التراخيص</string>
-    <string name="about_privacy_policy_title">سياسة الخصوصة</string>
     <string name="about_author_title">المؤلف</string>
     <string name="about_author_name_title">هاي تشانغ Hai Zhang</string>
     <string name="about_author_github_title">تابعني على GitHub</string>
-    <string name="about_author_twitter_title">متابعة على Twitter</string>
+    <string name="shortcut_downloads_title">التنزيلات</string>
+    <string name="bookmark_downloads">التنزيلات</string>
+    <string name="collection_documents">المستندات</string>
+    <string name="collection_music">الموسيقى</string>
 </resources>

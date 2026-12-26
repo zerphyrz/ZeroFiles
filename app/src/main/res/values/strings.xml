@@ -6,8 +6,8 @@
   -->
 
 <resources>
+    <string name="app_name" translatable="false">ZeroFiles</string>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Close</string>
     <string name="copy">Copy</string>
@@ -264,7 +264,7 @@
     <string name="file_create_file_title">New file</string>
     <string name="file_create_directory_title">New folder</string>
 
-    <string name="file_list_title">Files</string>
+    <string name="file_list_title">My Files</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Select a file</item>
         <item quantity="other">Select files</item>
@@ -679,19 +679,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s free of %2$s</string>
     <string name="navigation_add_storage">Add storage…</string>
-    <string name="navigation_standard_directory_alarms">Alarms</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Documents</string>
-    <string name="navigation_standard_directory_downloads">Downloads</string>
-    <string name="navigation_standard_directory_movies">Movies</string>
-    <string name="navigation_standard_directory_music">Music</string>
-    <string name="navigation_standard_directory_notifications">Notifications</string>
-    <string name="navigation_standard_directory_pictures">Pictures</string>
-    <string name="navigation_standard_directory_podcasts">Podcasts</string>
-    <string name="navigation_standard_directory_ringtones">Ringtones</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Bookmark folder</string>
     <string name="navigation_edit_bookmark_directory_name">Name</string>
     <string name="navigation_edit_bookmark_directory_path">Path</string>
@@ -742,8 +729,7 @@
     <string name="settings_interface_title">Interface</string>
     <string name="settings_locale_title">Language</string>
     <string name="settings_theme_color_title">Theme color</string>
-    <string name="settings_theme_color_summary">Color that appears most frequently in the app</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
+    <string name="settings_theme_color_summary">Color used to tint widgets and other UI details</string>
     <string name="settings_night_mode_title">Night mode</string>
     <string-array name="settings_night_mode_entries">
         <item>Follow system</item>
@@ -765,10 +751,6 @@
     <string name="settings_default_directory_title">Default folder</string>
     <string name="settings_storages_title" translatable="false">@string/storage_list_title</string>
     <string name="settings_storages_summary_empty" translatable="false">@string/storage_list_empty</string>
-    <string name="settings_standard_directories_title">Standard folders</string>
-    <string name="settings_standard_directories_summary_empty">No standard folders enabled</string>
-    <string name="settings_standard_directory_list_title" translatable="false">@string/settings_standard_directories_title</string>
-    <string name="settings_bookmark_directory_screenshots">Screenshots</string>
     <string name="settings_bookmark_directories_title">Bookmark folders</string>
     <string name="settings_bookmark_directories_summary_empty">No bookmark folders</string>
     <string name="settings_bookmark_directory_list_title" translatable="false">@string/settings_bookmark_directories_title</string>
@@ -798,12 +780,100 @@
     <string name="about_version_title">Version</string>
     <string name="about_github_title">View on GitHub</string>
     <string name="about_licenses_title">Licenses</string>
-    <string name="about_privacy_policy_title">Privacy policy</string>
     <string name="about_author_title">Author</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Follow on GitHub</string>
-    <string name="about_author_twitter_title">Follow on Twitter</string>
 
-    <string name="shortcut_downloads_title" translatable="false">@string/navigation_standard_directory_downloads</string>
     <string name="shortcut_ftp_server_title" translatable="false">@string/ftp_server_title</string>
+    <string name="shortcut_downloads_title">Downloads</string>
+    <string name="bookmark_downloads">Downloads</string>
+    <string name="collection_documents">Documents</string>
+    <string name="collection_music">Music</string>
+    <string name="collection_recent">Recent files</string>
+    <string name="collection_photos">Photos</string>
+    <string name="collection_videos">Videos</string>
+    <string name="collection_hidden">Hidden folders</string>
+    <string name="collection_hidden_empty">Nothing is hidden.\nSelect files or folders and choose “Hide” to keep them out of the file list.</string>
+    <string name="collection_not_available">Pick a folder from storage instead</string>
+    <string name="navigation_section_storage">Storage</string>
+    <string name="navigation_section_bookmarks">Bookmarks</string>
+    <string name="navigation_section_collections">Collections</string>
+    <string name="navigation_section_toolbox">Toolbox</string>
+    <string name="navigation_section_expand">Expand or collapse</string>
+    <string name="navigation_percent_format" translatable="false">%1$d%%</string>
+    <string name="storage_primary_volume_title">Internal Memory</string>
+    <string name="more_options">More options</string>
+    <plurals name="file_item_directory_count_format">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="file_list_select_action_hide">Hide</string>
+    <string name="file_list_select_action_unhide">Unhide</string>
+    <plurals name="file_list_hidden_format">
+        <item quantity="one">%1$d item hidden</item>
+        <item quantity="other">%1$d items hidden</item>
+    </plurals>
+    <string name="trash_title">Trash Bin</string>
+    <string name="trash_empty">Trash is empty</string>
+    <string name="trash_move_title">Move to trash?</string>
+    <string name="trash_move">Move to trash</string>
+    <string name="trash_delete_permanently">Delete permanently</string>
+    <plurals name="trash_move_message_format">
+        <item quantity="one">%1$d item will be moved to the trash bin.</item>
+        <item quantity="other">%1$d items will be moved to the trash bin.</item>
+    </plurals>
+    <plurals name="trash_move_failed_format">
+        <item quantity="one">%1$d item couldn’t be moved to the trash bin and was left in place</item>
+        <item quantity="other">%1$d items couldn’t be moved to the trash bin and were left in place</item>
+    </plurals>
+    <plurals name="trash_restore_failed_format">
+        <item quantity="one">%1$d item couldn’t be restored and is still in the trash bin</item>
+        <item quantity="other">%1$d items couldn’t be restored and are still in the trash bin</item>
+    </plurals>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_restore_all">Restore all</string>
+    <string name="trash_empty_action">Empty trash</string>
+    <string name="trash_empty_message">Permanently delete everything in the trash bin?</string>
+    <string name="trash_item_message_format">Original location: %1$s</string>
+    <string name="apps_title">Applications</string>
+    <string name="apps_empty">No applications</string>
+    <string name="apps_show_system">Show system apps</string>
+    <string name="apps_open">Open</string>
+    <string name="apps_info">App info</string>
+    <string name="apps_uninstall">Uninstall</string>
+    <string name="apps_back_up">Back up to Download/Apps</string>
+    <string name="apps_back_up_started_format">Backing up to %1$s</string>
+    <string name="analyzer_title">Storage analyzer</string>
+    <string name="analyzer_empty">This folder is empty</string>
+    <string name="analyzer_loading">Calculating sizes…</string>
+    <string name="analyzer_open_folder">Open in file list</string>
+    <string name="settings_category_appearance">Appearance</string>
+    <string name="settings_category_file_lists">File lists</string>
+    <string name="settings_category_locations">Locations</string>
+    <string name="settings_category_other">Other</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_primary_color_title">Primary color</string>
+    <string name="settings_primary_color_summary">The most used color in application UI</string>
+    <string name="settings_accent_color_title">Accent color</string>
+    <string name="settings_accent_color_summary">Color used to tint widgets and other UI details</string>
+    <string name="settings_color_scheme_title">Color scheme</string>
+    <string-array name="settings_color_scheme_entries">
+        <item>Default</item>
+        <item>Colored by file type</item>
+    </string-array>
+    <string name="settings_show_folder_item_count_title">Show number of items in folders</string>
+    <string name="settings_use_trash_title">Use trash bin</string>
+    <string name="settings_use_trash_summary">For files on device</string>
+    <string name="settings_confirm_trash_title">Prompt before moving to trash</string>
+    <string name="settings_trash_auto_delete_title">Automatically delete files from trash</string>
+    <string-array name="settings_trash_auto_delete_entries">
+        <item>Never</item>
+        <item>After 7 days</item>
+        <item>After 30 days</item>
+        <item>After 90 days</item>
+    </string-array>
+    <string name="settings_show_root_storage_title">Show root storage</string>
+    <string name="settings_show_free_space_title">Show free space</string>
+    <string name="settings_show_free_space_summary">In the navigation drawer</string>
+    <string name="about_upstream_title">Based on Material Files</string>
 </resources>

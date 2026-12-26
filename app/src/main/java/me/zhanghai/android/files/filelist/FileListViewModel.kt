@@ -30,11 +30,35 @@ class FileListViewModel : ViewModel() {
     val pendingState: Parcelable?
         get() = trailLiveData.valueCompat.pendingState
 
-    fun navigateTo(lastState: Parcelable, path: Path) = trailLiveData.navigateTo(lastState, path)
+    private val _collectionLiveData = MutableLiveData<FileCollection?>(null)
+    val collectionLiveData: LiveData<FileCollection?> = _collectionLiveData
+    /** The collection shown instead of the current path, if any. */
+    var collection: FileCollection?
+        get() = _collectionLiveData.value
+        set(value) {
+            if (_collectionLiveData.value == value) {
+                return
+            }
+            _collectionLiveData.value = value
+        }
 
-    fun resetTo(path: Path) = trailLiveData.resetTo(path)
+    fun navigateTo(lastState: Parcelable, path: Path) {
+        collection = null
+        trailLiveData.navigateTo(lastState, path)
+    }
 
-    fun navigateUp(): Boolean = trailLiveData.navigateUp()
+    fun resetTo(path: Path) {
+        collection = null
+        trailLiveData.resetTo(path)
+    }
+
+    fun navigateUp(): Boolean {
+        if (collection != null) {
+            collection = null
+            return true
+        }
+        return trailLiveData.navigateUp()
+    }
 
     val currentPathLiveData = trailLiveData.map { it.currentPath }
     val currentPath: Path
@@ -62,7 +86,9 @@ class FileListViewModel : ViewModel() {
     }
 
     private val _fileListLiveData =
-        FileListSwitchMapLiveData(currentPathLiveData, _searchStateLiveData)
+        FileListSwitchMapLiveData(
+            currentPathLiveData, _searchStateLiveData, _collectionLiveData
+        )
     val fileListLiveData: LiveData<Stateful<List<FileItem>>>
         get() = _fileListLiveData
     val fileListStateful: Stateful<List<FileItem>>
@@ -70,7 +96,7 @@ class FileListViewModel : ViewModel() {
 
     fun reload() {
         val path = currentPath
-        if (path.isArchivePath) {
+        if (collection == null && path.isArchivePath) {
             path.archiveRefresh()
         }
         _fileListLiveData.reload()
@@ -98,7 +124,7 @@ class FileListViewModel : ViewModel() {
 
     val breadcrumbLiveData: LiveData<BreadcrumbData> = BreadcrumbLiveData(trailLiveData)
     val canNavigateUpBreadcrumb: Boolean
-        get() = breadcrumbLiveData.valueCompat.selectedIndex > 0
+        get() = collection != null || breadcrumbLiveData.valueCompat.selectedIndex > 0
 
     private val _viewTypeLiveData = FileViewTypeLiveData(currentPathLiveData)
     val viewTypeLiveData: LiveData<FileViewType> = _viewTypeLiveData
@@ -243,13 +269,15 @@ class FileListViewModel : ViewModel() {
 
     private class FileListSwitchMapLiveData(
         private val pathLiveData: LiveData<Path>,
-        private val searchStateLiveData: LiveData<SearchState>
+        private val searchStateLiveData: LiveData<SearchState>,
+        private val collectionLiveData: LiveData<FileCollection?>
     ) : MediatorLiveData<Stateful<List<FileItem>>>(), Closeable {
         private var liveData: CloseableLiveData<Stateful<List<FileItem>>>? = null
 
         init {
             addSource(pathLiveData) { updateSource() }
             addSource(searchStateLiveData) { updateSource() }
+            addSource(collectionLiveData) { updateSource() }
         }
 
         private fun updateSource() {
@@ -259,10 +287,14 @@ class FileListViewModel : ViewModel() {
             }
             val path = pathLiveData.valueCompat
             val searchState = searchStateLiveData.valueCompat
-            val liveData = if (searchState.isSearching) {
-                SearchFileListLiveData(path, searchState.query)
-            } else {
-                FileListLiveData(path)
+            val collection = collectionLiveData.value
+            val liveData = when {
+                collection != null ->
+                    CollectionFileListLiveData(
+                        collection, if (searchState.isSearching) searchState.query else null
+                    )
+                searchState.isSearching -> SearchFileListLiveData(path, searchState.query)
+                else -> FileListLiveData(path)
             }
             this.liveData = liveData
             addSource(liveData) { value = it }
@@ -272,6 +304,7 @@ class FileListViewModel : ViewModel() {
             when (val liveData = liveData) {
                 is FileListLiveData -> liveData.loadValue()
                 is SearchFileListLiveData -> liveData.loadValue()
+                is CollectionFileListLiveData -> liveData.loadValue()
             }
         }
 

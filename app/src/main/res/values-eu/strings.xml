@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Itxi</string>
     <string name="copy">Kopiatu</string>
@@ -232,7 +231,6 @@
     <string name="file_create_file_title">Fitxategi berria</string>
     <string name="file_create_directory_title">Karpeta berria</string>
 
-    <string name="file_list_title">Fitxategiak</string>
     <plurals name="file_list_subtitle_directory_count_format">
         <item quantity="one">Karpeta %1$,d</item>
         <item quantity="other">%1$,d karpeta</item>
@@ -288,19 +286,6 @@
     <string name="storage_file_system_root_title">Erroa</string>
     <string name="navigation_storage_subtitle_format">%1$s libre %2$s guztira</string>
     <string name="navigation_add_storage">Gehitu biltegia…</string>
-    <string name="navigation_standard_directory_alarms">Alarmak</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Dokumentuak</string>
-    <string name="navigation_standard_directory_downloads">Deskargak</string>
-    <string name="navigation_standard_directory_movies">Filmak</string>
-    <string name="navigation_standard_directory_music">Musika</string>
-    <string name="navigation_standard_directory_notifications">Jakinarazpenak</string>
-    <string name="navigation_standard_directory_pictures">Argazkiak</string>
-    <string name="navigation_standard_directory_podcasts">Podcastak</string>
-    <string name="navigation_standard_directory_ringtones">Dei-doinuak</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Karpetaren laster-marka</string>
     <string name="navigation_edit_bookmark_directory_name">Izena</string>
     <string name="navigation_edit_bookmark_directory_path">Bidea</string>
@@ -330,7 +315,6 @@
     <string name="ftp_server_home_directory_title">Erro karpeta</string>
     <string name="ftp_server_writable_title">Baimendu idaztea</string>
     <string name="settings_title">Ezarpenak</string>
-    <string name="settings_interface_title">Interfazea</string>
     <string name="settings_night_mode_title">Gauerako modua</string>
     <string-array name="settings_night_mode_entries">
         <item>Jarraitu sistemari</item>
@@ -340,11 +324,7 @@
         <item>Bateria aurrezlearen arabera</item>
     </string-array>
     <string name="settings_file_list_animation_title">Fitxategien zerrendaren animazioa</string>
-    <string name="settings_behavior_title">Portaera</string>
     <string name="settings_default_directory_title">Lehenetsitako karpeta</string>
-    <string name="settings_standard_directories_title">Karpeta estandarrak</string>
-    <string name="settings_standard_directories_summary_empty">Ez da karpeta estandarrik gaitu</string>
-    <string name="settings_bookmark_directory_screenshots">Pantaila-argazkiak</string>
     <string name="settings_bookmark_directories_title">Karpeten laster-markak</string>
     <string name="settings_bookmark_directories_summary_empty">Karpeten laster-markarik ez</string>
     <string name="settings_root_strategy_title">Root sarbidea modua</string>
@@ -370,9 +350,11 @@
     <string name="about_version_title">Bertsioa</string>
     <string name="about_github_title">Ikusi GitHub-en</string>
     <string name="about_licenses_title">Lizentziak</string>
-    <string name="about_privacy_policy_title">Pribatutasun gidalerroak</string>
     <string name="about_author_title">Egilea</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Jarraitu GitHub-en</string>
-    <string name="about_author_twitter_title">Jarraitu Twitter-en</string>
+    <string name="shortcut_downloads_title">Deskargak</string>
+    <string name="bookmark_downloads">Deskargak</string>
+    <string name="collection_documents">Dokumentuak</string>
+    <string name="collection_music">Musika</string>
 </resources>

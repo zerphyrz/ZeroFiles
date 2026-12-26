@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">质感文件</string>
 
     <string name="close">关闭</string>
     <string name="copy">复制</string>
@@ -236,7 +235,6 @@
     <string name="file_create_file_title">新建文件</string>
     <string name="file_create_directory_title">新建文件夹</string>
 
-    <string name="file_list_title">文件</string>
     <plurals name="file_list_title_open_file">
         <item quantity="other">选择文件</item>
     </plurals>
@@ -531,19 +529,6 @@
 
     <string name="navigation_storage_subtitle_format">共 %2$s，剩余 %1$s</string>
     <string name="navigation_add_storage">添加存储空间…</string>
-    <string name="navigation_standard_directory_alarms">闹钟</string>
-    <string name="navigation_standard_directory_dcim">相片</string>
-    <string name="navigation_standard_directory_documents">文档</string>
-    <string name="navigation_standard_directory_downloads">下载</string>
-    <string name="navigation_standard_directory_movies">电影</string>
-    <string name="navigation_standard_directory_music">音乐</string>
-    <string name="navigation_standard_directory_notifications">通知</string>
-    <string name="navigation_standard_directory_pictures">图片</string>
-    <string name="navigation_standard_directory_podcasts">播客</string>
-    <string name="navigation_standard_directory_ringtones">铃声</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">微信</string>
     <string name="navigation_edit_bookmark_directory_title">书签文件夹</string>
     <string name="navigation_edit_bookmark_directory_name">名称</string>
     <string name="navigation_edit_bookmark_directory_path">路径</string>
@@ -585,11 +570,7 @@
     <string name="ftp_server_writable_title">允许写入</string>
 
     <string name="settings_title">设置</string>
-    <string name="settings_interface_title">界面</string>
     <string name="settings_locale_title">语言</string>
-    <string name="settings_theme_color_title">主题色</string>
-    <string name="settings_theme_color_summary">应用中最常见的颜色</string>
-    <string name="settings_material_design_3_title">质感设计 3</string>
     <string name="settings_night_mode_title">夜间模式</string>
     <string-array name="settings_night_mode_entries">
         <item>跟随系统</item>
@@ -607,11 +588,7 @@
         <item>省略结尾</item>
         <item>滚动</item>
     </string-array>
-    <string name="settings_behavior_title">行为</string>
     <string name="settings_default_directory_title">默认文件夹</string>
-    <string name="settings_standard_directories_title">标准文件夹</string>
-    <string name="settings_standard_directories_summary_empty">未启用标准文件夹</string>
-    <string name="settings_bookmark_directory_screenshots">屏幕截图</string>
     <string name="settings_bookmark_directories_title">书签文件夹</string>
     <string name="settings_bookmark_directories_summary_empty">无书签文件夹</string>
     <string name="settings_root_strategy_title">Root 访问模式</string>
@@ -638,9 +615,11 @@
     <string name="about_version_title">版本</string>
     <string name="about_github_title">在 GitHub 上查看</string>
     <string name="about_licenses_title">许可证</string>
-    <string name="about_privacy_policy_title">隐私权政策</string>
     <string name="about_author_title">作者</string>
     <string name="about_author_name_title">张海</string>
     <string name="about_author_github_title">在 GitHub 上关注</string>
-    <string name="about_author_twitter_title">在 Twitter 上关注</string>
+    <string name="shortcut_downloads_title">下载</string>
+    <string name="bookmark_downloads">下载</string>
+    <string name="collection_documents">文档</string>
+    <string name="collection_music">音乐</string>
 </resources>

@@ -10,7 +10,10 @@ import android.content.Context
 import android.content.Intent
 import android.os.IBinder
 import androidx.annotation.MainThread
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import java8.nio.file.Path
+import me.zhanghai.android.files.trash.TrashEntry
 import me.zhanghai.android.files.file.MimeType
 import me.zhanghai.android.files.provider.common.PosixFileModeBit
 import me.zhanghai.android.files.provider.common.PosixGroup
@@ -60,6 +63,7 @@ class FileJobService : Service() {
                     runningJobs.remove(job)
                     updateWakeWifiLockLocked()
                 }
+                _finishedJobLiveData.postValue(job.id)
             }
             runningJobs[job] = future
             updateWakeWifiLockLocked()
@@ -96,6 +100,10 @@ class FileJobService : Service() {
         private var instance: FileJobService? = null
 
         private val pendingJobs = mutableListOf<FileJob>()
+
+        private val _finishedJobLiveData = MutableLiveData<Int>()
+        /** Changes whenever a job has finished, whether it succeeded or not. */
+        val finishedJobLiveData: LiveData<Int> = _finishedJobLiveData
 
         val runningJobCount: Int
             @MainThread
@@ -184,6 +192,14 @@ class FileJobService : Service() {
             context: Context
         ) {
             startJob(SetFileSeLinuxContextJob(path, seLinuxContext, recursive), context)
+        }
+
+        fun trash(paths: List<Path>, context: Context) {
+            startJob(TrashFileJob(paths), context)
+        }
+
+        fun restoreFromTrash(entries: List<TrashEntry>, context: Context) {
+            startJob(RestoreFromTrashFileJob(entries), context)
         }
 
         fun write(

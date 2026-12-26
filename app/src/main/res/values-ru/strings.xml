@@ -9,7 +9,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ImpliedQuantity">
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Закрыть</string>
     <string name="copy">Копировать</string>
@@ -312,7 +311,6 @@
     <string name="file_create_file_title">Новый файл</string>
     <string name="file_create_directory_title">Новая папка</string>
 
-    <string name="file_list_title">Файлы</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Выбрать файл</item>
         <item quantity="few">Выбрать файлы</item>
@@ -624,19 +622,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s свободно из %2$s</string>
     <string name="navigation_add_storage">Добавить накопитель…</string>
-    <string name="navigation_standard_directory_alarms">Будильник</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Документы</string>
-    <string name="navigation_standard_directory_downloads">Загрузки</string>
-    <string name="navigation_standard_directory_movies">Фильмы</string>
-    <string name="navigation_standard_directory_music">Музыка</string>
-    <string name="navigation_standard_directory_notifications">Уведомления</string>
-    <string name="navigation_standard_directory_pictures">Изображения</string>
-    <string name="navigation_standard_directory_podcasts">Подкасты</string>
-    <string name="navigation_standard_directory_ringtones">Мелодии</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Закладка папки</string>
     <string name="navigation_edit_bookmark_directory_name">Имя</string>
     <string name="navigation_edit_bookmark_directory_path">Путь</string>
@@ -676,11 +661,7 @@
     <string name="ftp_server_home_directory_title">Корневой каталог</string>
     <string name="ftp_server_writable_title">Разрешить запись</string>
     <string name="settings_title">Настройки</string>
-    <string name="settings_interface_title">Интерфейс</string>
     <string name="settings_locale_title">Язык</string>
-    <string name="settings_theme_color_title">Цвет темы</string>
-    <string name="settings_theme_color_summary">Цвет для элементов в приложении</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Ночной режим</string>
     <string-array name="settings_night_mode_entries">
         <item>Использовать системные настройки</item>
@@ -698,11 +679,7 @@
         <item>Многоточие в конце</item>
         <item>Бегущая строка</item>
     </string-array>
-    <string name="settings_behavior_title">Поведение</string>
     <string name="settings_default_directory_title">Папка по умолчанию</string>
-    <string name="settings_standard_directories_title">Стандартные папки</string>
-    <string name="settings_standard_directories_summary_empty">Стандартные папки не включены</string>
-    <string name="settings_bookmark_directory_screenshots">Скриншоты</string>
     <string name="settings_bookmark_directories_title">Закладки папок</string>
     <string name="settings_bookmark_directories_summary_empty">Нет закладок папок</string>
     <string name="settings_root_strategy_title">Root-доступ</string>
@@ -732,9 +709,11 @@
     <string name="about_version_title">Версия</string>
     <string name="about_github_title">Посмотреть на GitHub</string>
     <string name="about_licenses_title">Лицензии</string>
-    <string name="about_privacy_policy_title">Политика конфиденциальности</string>
     <string name="about_author_title">Автор</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Подписаться на GitHub</string>
-    <string name="about_author_twitter_title">Подписаться в Twitter</string>
+    <string name="shortcut_downloads_title">Загрузки</string>
+    <string name="bookmark_downloads">Загрузки</string>
+    <string name="collection_documents">Документы</string>
+    <string name="collection_music">Музыка</string>
 </resources>

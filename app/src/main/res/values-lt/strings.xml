@@ -9,7 +9,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ImpliedQuantity">
 
-    <string name="app_name">Material Failai</string>
 
     <string name="close">Uždaryti</string>
     <string name="copy">Kopijuoti</string>
@@ -302,7 +301,6 @@
     <string name="file_create_file_title">Naujas failas</string>
     <string name="file_create_directory_title">Naujas aplankas</string>
 
-    <string name="file_list_title">Failai</string>
     <plurals name="file_list_subtitle_directory_count_format">
         <item quantity="one">%1$,d aplankas</item>
         <item quantity="few">%1$,d aplankai</item>
@@ -528,19 +526,6 @@
     <string name="storage_edit_smb_server_add">Pridėti</string>
     <string name="navigation_storage_subtitle_format">%1$s laisva iš %2$s</string>
     <string name="navigation_add_storage">Pridėti saugyklą…</string>
-    <string name="navigation_standard_directory_alarms">Aliarmai</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Dokumentai</string>
-    <string name="navigation_standard_directory_downloads">Atsisiuntimai</string>
-    <string name="navigation_standard_directory_movies">Filmai</string>
-    <string name="navigation_standard_directory_music">Muzika</string>
-    <string name="navigation_standard_directory_notifications">Pranešimai</string>
-    <string name="navigation_standard_directory_pictures">Paveikslėliai</string>
-    <string name="navigation_standard_directory_podcasts">Transliacijos</string>
-    <string name="navigation_standard_directory_ringtones">Skambučių melodijos</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Pažymėtas aplankas</string>
     <string name="navigation_edit_bookmark_directory_name">Pavadinimas</string>
     <string name="navigation_edit_bookmark_directory_path">Kelias</string>
@@ -574,11 +559,7 @@
     <string name="ftp_server_home_directory_title">Root aplankas</string>
     <string name="ftp_server_writable_title">Leisti rašyti</string>
     <string name="settings_title">Nustatymai</string>
-    <string name="settings_interface_title">Sąsaja</string>
     <string name="settings_locale_title">Kalba</string>
-    <string name="settings_theme_color_title">Temos spalva</string>
-    <string name="settings_theme_color_summary">Dažniausiai programėlėje pasitaikanti spalva</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Nakties režimas</string>
     <string-array name="settings_night_mode_entries">
         <item>Sekti sistemą</item>
@@ -596,11 +577,7 @@
         <item>Elipsuok pabaigą</item>
         <item>Stendas</item>
     </string-array>
-    <string name="settings_behavior_title">Elgsena</string>
     <string name="settings_default_directory_title">Numatytas aplankas</string>
-    <string name="settings_standard_directories_title">Standartiniai aplankai</string>
-    <string name="settings_standard_directories_summary_empty">Neįjungti jokie standartiniai aplankai</string>
-    <string name="settings_bookmark_directory_screenshots">Ekrano nuotraukos</string>
     <string name="settings_bookmark_directories_title">Pažymėti aplankai</string>
     <string name="settings_bookmark_directories_summary_empty">Nėra pažymėtų aplankų</string>
     <string name="settings_root_strategy_title">Root prieigos režimas</string>
@@ -629,9 +606,11 @@
     <string name="about_version_title">Versija</string>
     <string name="about_github_title">Peržiūrėti GitHub svetainėje</string>
     <string name="about_licenses_title">Licencijos</string>
-    <string name="about_privacy_policy_title">Privatumo Politika</string>
     <string name="about_author_title">Autorius</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Sekti GitHub svetainėje</string>
-    <string name="about_author_twitter_title">Sekti Twitter svetainėje</string>
+    <string name="shortcut_downloads_title">Atsisiuntimai</string>
+    <string name="bookmark_downloads">Atsisiuntimai</string>
+    <string name="collection_documents">Dokumentai</string>
+    <string name="collection_music">Muzika</string>
 </resources>

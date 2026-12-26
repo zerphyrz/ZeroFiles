@@ -8,7 +8,12 @@ package me.zhanghai.android.files.settings
 import android.os.Build
 import android.os.Bundle
 import me.zhanghai.android.files.R
+import androidx.preference.SwitchPreferenceCompat
+import me.zhanghai.android.files.storage.FileSystemRoot
+import me.zhanghai.android.files.storage.Storage
+import me.zhanghai.android.files.storage.Storages
 import me.zhanghai.android.files.theme.custom.CustomThemeHelper
+import me.zhanghai.android.files.util.valueCompat
 import me.zhanghai.android.files.theme.custom.ThemeColor
 import me.zhanghai.android.files.theme.night.NightMode
 import me.zhanghai.android.files.theme.night.NightModeHelper
@@ -16,11 +21,20 @@ import me.zhanghai.android.files.ui.PreferenceFragmentCompat
 
 class SettingsPreferenceFragment : PreferenceFragmentCompat() {
     private lateinit var localePreference: LocalePreference
+    private lateinit var showRootStoragePreference: SwitchPreferenceCompat
 
     override fun onCreatePreferencesFix(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.settings)
 
         localePreference = preferenceScreen.findPreference(getString(R.string.pref_key_locale))!!
+        showRootStoragePreference =
+            preferenceScreen.findPreference(getString(R.string.pref_key_show_root_storage))!!
+        showRootStoragePreference.setOnPreferenceChangeListener { _, newValue ->
+            Settings.STORAGES.valueCompat.filterIsInstance<FileSystemRoot>().forEach {
+                Storages.replace(it.copy_(isVisible = newValue as Boolean))
+            }
+            true
+        }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             localePreference.setApplicationLocalesPre33 = { locales ->
                 val activity = requireActivity() as SettingsActivity
@@ -39,11 +53,10 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         // this, always use an instance method reference.
         // https://stackoverflow.com/a/27524543
         //Settings.THEME_COLOR.observe(viewLifecycleOwner) { CustomThemeHelper.sync() }
-        //Settings.MATERIAL_DESIGN_3.observe(viewLifecycleOwner) { CustomThemeHelper.sync() }
         //Settings.NIGHT_MODE.observe(viewLifecycleOwner) { NightModeHelper.sync() }
         //Settings.BLACK_NIGHT_MODE.observe(viewLifecycleOwner) { CustomThemeHelper.sync() }
         Settings.THEME_COLOR.observe(viewLifecycleOwner, this::onThemeColorChanged)
-        Settings.MATERIAL_DESIGN_3.observe(viewLifecycleOwner, this::onMaterialDesign3Changed)
+        Settings.STORAGES.observe(viewLifecycleOwner, this::onStoragesChanged)
         Settings.NIGHT_MODE.observe(viewLifecycleOwner, this::onNightModeChanged)
         Settings.BLACK_NIGHT_MODE.observe(viewLifecycleOwner, this::onBlackNightModeChanged)
     }
@@ -52,8 +65,9 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         CustomThemeHelper.sync()
     }
 
-    private fun onMaterialDesign3Changed(isMaterialDesign3: Boolean) {
-        CustomThemeHelper.sync()
+    private fun onStoragesChanged(storages: List<Storage>) {
+        showRootStoragePreference.isChecked =
+            storages.any { it is FileSystemRoot && it.isVisible }
     }
 
     private fun onNightModeChanged(nightMode: NightMode) {

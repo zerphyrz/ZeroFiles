@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Đóng</string>
     <string name="copy">Sao chép</string>
@@ -236,7 +235,6 @@
     <string name="file_create_file_title">Tệp mới</string>
     <string name="file_create_directory_title">Thư mục mới</string>
 
-    <string name="file_list_title">Tệp</string>
     <plurals name="file_list_subtitle_directory_count_format">
         <item quantity="other">%1$,d thư mục</item>
     </plurals>
@@ -445,19 +443,6 @@
     <string name="storage_edit_smb_server_add">Thêm</string>
     <string name="navigation_storage_subtitle_format">%1$s trống trong số %2$s</string>
     <string name="navigation_add_storage">Thêm kho lưu trữ…</string>
-    <string name="navigation_standard_directory_alarms">Báo thức</string>
-    <string name="navigation_standard_directory_dcim">Máy ảnh</string>
-    <string name="navigation_standard_directory_documents">Tài liệu</string>
-    <string name="navigation_standard_directory_downloads">Tải xuống</string>
-    <string name="navigation_standard_directory_movies">Phim</string>
-    <string name="navigation_standard_directory_music">Âm nhạc</string>
-    <string name="navigation_standard_directory_notifications">Âm thông báo</string>
-    <string name="navigation_standard_directory_pictures">Hình ảnh</string>
-    <string name="navigation_standard_directory_podcasts">Podcast</string>
-    <string name="navigation_standard_directory_ringtones">Nhạc chuông</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Đánh dấu thư mục</string>
     <string name="navigation_edit_bookmark_directory_name">Tên</string>
     <string name="navigation_edit_bookmark_directory_path">Đường dẫn</string>
@@ -489,10 +474,6 @@
     <string name="ftp_server_home_directory_title">Thư mục gốc</string>
     <string name="ftp_server_writable_title">Cho phép ghi</string>
     <string name="settings_title">Cài đặt</string>
-    <string name="settings_interface_title">Giao diện</string>
-    <string name="settings_theme_color_title">Màu chủ đề</string>
-    <string name="settings_theme_color_summary">Màu thường xuyên xuất hiện nhất trong ứng dụng</string>
-    <string name="settings_material_design_3_title">Thiết kế Material 3</string>
     <string name="settings_night_mode_title">Chế độ ban đêm</string>
     <string-array name="settings_night_mode_entries">
         <item>Theo hệ thống</item>
@@ -510,11 +491,7 @@
         <item>Rút ngắn ở cuối</item>
         <item>Marquee</item>
     </string-array>
-    <string name="settings_behavior_title">Hành vi</string>
     <string name="settings_default_directory_title">Thư mục mặc định</string>
-    <string name="settings_standard_directories_title">Các thư mục tiêu chuẩn</string>
-    <string name="settings_standard_directories_summary_empty">Không bật thư mục tiêu chuẩn nào</string>
-    <string name="settings_bookmark_directory_screenshots">Ảnh chụp màn hình</string>
     <string name="settings_bookmark_directories_title">Đánh dấu thư mục</string>
     <string name="settings_bookmark_directories_summary_empty">Không có thư mục nào được đánh dấu</string>
     <string name="settings_root_strategy_title">Chế độ truy cập root</string>
@@ -540,9 +517,11 @@
     <string name="about_version_title">Phiên bản</string>
     <string name="about_github_title">Xem trên GitHub</string>
     <string name="about_licenses_title">Giấy phép</string>
-    <string name="about_privacy_policy_title">Chính sách riêng tư</string>
     <string name="about_author_title">Tác giả</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Theo dõi trên GitHub</string>
-    <string name="about_author_twitter_title">Theo dõi trên Twitter</string>
+    <string name="shortcut_downloads_title">Tải xuống</string>
+    <string name="bookmark_downloads">Tải xuống</string>
+    <string name="collection_documents">Tài liệu</string>
+    <string name="collection_music">Âm nhạc</string>
 </resources>

@@ -7,7 +7,6 @@ package me.zhanghai.android.files.navigation
 
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Environment
 import android.os.storage.StorageVolume
 import androidx.annotation.DrawableRes
@@ -16,51 +15,54 @@ import androidx.annotation.StringRes
 import java8.nio.file.Path
 import java8.nio.file.Paths
 import me.zhanghai.android.files.R
-import me.zhanghai.android.files.about.AboutActivity
+import me.zhanghai.android.files.analyzer.StorageAnalyzerActivity
+import me.zhanghai.android.files.apps.AppsActivity
 import me.zhanghai.android.files.compat.getDescriptionCompat
 import me.zhanghai.android.files.compat.isPrimaryCompat
 import me.zhanghai.android.files.compat.pathCompat
 import me.zhanghai.android.files.file.JavaFile
-import me.zhanghai.android.files.file.asFileSize
+import me.zhanghai.android.files.filelist.FileCollection
+import me.zhanghai.android.files.filelist.toUserFriendlyString
 import me.zhanghai.android.files.ftpserver.FtpServerActivity
 import me.zhanghai.android.files.settings.Settings
-import me.zhanghai.android.files.settings.SettingsActivity
-import me.zhanghai.android.files.settings.StandardDirectoryListActivity
-import me.zhanghai.android.files.storage.AddStorageDialogActivity
 import me.zhanghai.android.files.storage.FileSystemRoot
 import me.zhanghai.android.files.storage.Storage
 import me.zhanghai.android.files.storage.StorageVolumeListLiveData
+import me.zhanghai.android.files.trash.TrashActivity
 import me.zhanghai.android.files.util.createIntent
 import me.zhanghai.android.files.util.isMounted
 import me.zhanghai.android.files.util.putArgs
 import me.zhanghai.android.files.util.supportsExternalStorageManager
 import me.zhanghai.android.files.util.valueCompat
 
-val navigationItems: List<NavigationItem?>
+enum class NavigationSectionType(@StringRes val titleRes: Int) {
+    STORAGE(R.string.navigation_section_storage),
+    BOOKMARKS(R.string.navigation_section_bookmarks),
+    COLLECTIONS(R.string.navigation_section_collections),
+    TOOLBOX(R.string.navigation_section_toolbox)
+}
+
+class NavigationSection(val type: NavigationSectionType, val items: List<NavigationItem>)
+
+val navigationSections: List<NavigationSection>
     get() =
-        mutableListOf<NavigationItem?>().apply {
-            addAll(storageItems)
-            if (Environment::class.supportsExternalStorageManager()) {
+        listOf(
+            NavigationSection(
+                NavigationSectionType.STORAGE,
                 // Starting with R, we can get read/write access to non-primary storage volumes with
                 // MANAGE_EXTERNAL_STORAGE. However before R, we only have read-only access to them
                 // and need to use the Storage Access Framework instead, so hide them in this case
                 // to avoid confusion.
-                addAll(storageVolumeItems)
-            }
-            add(AddStorageItem())
-            val standardDirectoryItems = standardDirectoryItems
-            if (standardDirectoryItems.isNotEmpty()) {
-                add(null)
-                addAll(standardDirectoryItems)
-            }
-            val bookmarkDirectoryItems = bookmarkDirectoryItems
-            if (bookmarkDirectoryItems.isNotEmpty()) {
-                add(null)
-                addAll(bookmarkDirectoryItems)
-            }
-            add(null)
-            addAll(menuItems)
-        }
+                if (Environment::class.supportsExternalStorageManager()) {
+                    storageItems + storageVolumeItems
+                } else {
+                    storageItems
+                }
+            ),
+            NavigationSection(NavigationSectionType.BOOKMARKS, bookmarkDirectoryItems),
+            NavigationSection(NavigationSectionType.COLLECTIONS, collectionItems),
+            NavigationSection(NavigationSectionType.TOOLBOX, toolboxItems)
+        ).filter { it.items.isNotEmpty() }
 
 private val storageItems: List<NavigationItem>
     @Size(min = 0)
@@ -70,7 +72,8 @@ private val storageItems: List<NavigationItem>
         }
 
 private abstract class PathItem(val path: Path) : NavigationItem() {
-    override fun isChecked(listener: Listener): Boolean = listener.currentPath == path
+    override fun isChecked(listener: Listener): Boolean =
+        listener.currentCollection == null && listener.currentPath == path
 
     override fun onClick(listener: Listener) {
         if (this is NavigationRoot) {
@@ -99,7 +102,9 @@ private class PathStorageItem(
     override fun getTitle(context: Context): String = storage.getName(context)
 
     override fun getSubtitle(context: Context): String? =
-        storage.linuxPath?.let { getStorageSubtitle(it, context) }
+        if (storage.linuxPath != null) null else storage.description
+
+    override fun getStorageSpace(): StorageSpace? = storage.linuxPath?.let { loadStorageSpace(it) }
 
     override fun onLongClick(listener: Listener): Boolean {
         listener.launchIntent(storage.createEditIntent())
@@ -154,13 +159,12 @@ private class StorageVolumeItem(
 
     override fun getTitle(context: Context): String = storageVolume.getDescriptionCompat(context)
 
-    override fun getSubtitle(context: Context): String? =
-        getStorageSubtitle(storageVolume.pathCompat, context)
+    override fun getStorageSpace(): StorageSpace? = loadStorageSpace(storageVolume.pathCompat)
 
     override fun getName(context: Context): String = getTitle(context)
 }
 
-private fun getStorageSubtitle(linuxPath: String, context: Context): String? {
+private fun loadStorageSpace(linuxPath: String): StorageSpace? {
     var totalSpace = JavaFile.getTotalSpace(linuxPath)
     val freeSpace: Long
     when {
@@ -179,153 +183,8 @@ private fun getStorageSubtitle(linuxPath: String, context: Context): String? {
     if (totalSpace == 0L) {
         return null
     }
-    val freeSpaceString = freeSpace.asFileSize().formatHumanReadable(context)
-    val totalSpaceString = totalSpace.asFileSize().formatHumanReadable(context)
-    return context.getString(
-        R.string.navigation_storage_subtitle_format, freeSpaceString, totalSpaceString
-    )
+    return StorageSpace(totalSpace, freeSpace)
 }
-
-private class AddStorageItem : NavigationItem() {
-    override val id: Long = R.string.navigation_add_storage.toLong()
-
-    @DrawableRes
-    override val iconRes: Int = R.drawable.add_icon_white_24dp
-
-    override fun getTitle(context: Context): String =
-        context.getString(R.string.navigation_add_storage)
-
-    override fun onClick(listener: Listener) {
-        listener.launchIntent(AddStorageDialogActivity::class.createIntent())
-    }
-}
-
-private val standardDirectoryItems: List<NavigationItem>
-    @Size(min = 0)
-    get() =
-        StandardDirectoriesLiveData.valueCompat
-            .filter { it.isEnabled }
-            .map { StandardDirectoryItem(it) }
-
-private class StandardDirectoryItem(
-    private val standardDirectory: StandardDirectory
-) : PathItem(Paths.get(getExternalStorageDirectory(standardDirectory.relativePath))) {
-    init {
-        require(standardDirectory.isEnabled)
-    }
-
-    override val id: Long
-        get() = standardDirectory.id
-
-    override val iconRes: Int
-        @DrawableRes
-        get() = standardDirectory.iconRes
-
-    override fun getTitle(context: Context): String = standardDirectory.getTitle(context)
-
-    override fun onLongClick(listener: Listener): Boolean {
-        listener.launchIntent(StandardDirectoryListActivity::class.createIntent())
-        return true
-    }
-}
-
-val standardDirectories: List<StandardDirectory>
-    get() {
-        val settingsMap = Settings.STANDARD_DIRECTORY_SETTINGS.valueCompat.associateBy { it.id }
-        return defaultStandardDirectories.map {
-            val settings = settingsMap[it.key]
-            if (settings != null) it.withSettings(settings) else it
-        }
-    }
-
-private const val relativePathSeparator = ":"
-
-private val defaultStandardDirectories: List<StandardDirectory>
-    // HACK: Show QQ, TIM and WeChat standard directories based on whether the directory exists.
-    get() =
-        DEFAULT_STANDARD_DIRECTORIES.mapNotNull {
-            when (it.iconRes) {
-                R.drawable.qq_icon_white_24dp, R.drawable.tim_icon_white_24dp,
-                R.drawable.wechat_icon_white_24dp -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        // Direct access to Android/data is blocked since Android 11.
-                        null
-                    } else {
-                        for (relativePath in it.relativePath.split(relativePathSeparator)) {
-                            val path = getExternalStorageDirectory(relativePath)
-                            if (JavaFile.isDirectory(path)) {
-                                return@mapNotNull it.copy(relativePath = relativePath)
-                            }
-                        }
-                        null
-                    }
-                }
-                else -> it
-            }
-        }
-
-// @see android.os.Environment#STANDARD_DIRECTORIES
-private val DEFAULT_STANDARD_DIRECTORIES = listOf(
-    StandardDirectory(
-        R.drawable.alarm_icon_white_24dp, R.string.navigation_standard_directory_alarms,
-        Environment.DIRECTORY_ALARMS, false
-    ),
-    StandardDirectory(
-        R.drawable.camera_icon_white_24dp, R.string.navigation_standard_directory_dcim,
-        Environment.DIRECTORY_DCIM, true
-    ),
-    StandardDirectory(
-        R.drawable.document_icon_white_24dp, R.string.navigation_standard_directory_documents,
-        Environment.DIRECTORY_DOCUMENTS, false),
-    StandardDirectory(
-        R.drawable.download_icon_white_24dp, R.string.navigation_standard_directory_downloads,
-        Environment.DIRECTORY_DOWNLOADS, true
-    ),
-    StandardDirectory(
-        R.drawable.video_icon_white_24dp, R.string.navigation_standard_directory_movies,
-        Environment.DIRECTORY_MOVIES, true
-    ),
-    StandardDirectory(
-        R.drawable.audio_icon_white_24dp, R.string.navigation_standard_directory_music,
-        Environment.DIRECTORY_MUSIC, true
-    ),
-    StandardDirectory(
-        R.drawable.notification_icon_white_24dp,
-        R.string.navigation_standard_directory_notifications, Environment.DIRECTORY_NOTIFICATIONS,
-        false
-    ),
-    StandardDirectory(
-        R.drawable.image_icon_white_24dp, R.string.navigation_standard_directory_pictures,
-        Environment.DIRECTORY_PICTURES, true
-    ),
-    StandardDirectory(
-        R.drawable.podcast_icon_white_24dp, R.string.navigation_standard_directory_podcasts,
-        Environment.DIRECTORY_PODCASTS, false
-    ),
-    StandardDirectory(
-        R.drawable.ringtone_icon_white_24dp, R.string.navigation_standard_directory_ringtones,
-        Environment.DIRECTORY_RINGTONES, false
-    ),
-    StandardDirectory(
-        R.drawable.qq_icon_white_24dp, R.string.navigation_standard_directory_qq,
-        listOf("Android/data/com.tencent.mobileqq/Tencent/QQfile_recv", "Tencent/QQfile_recv")
-            .joinToString(relativePathSeparator), true
-    ),
-    StandardDirectory(
-        R.drawable.tim_icon_white_24dp, R.string.navigation_standard_directory_tim,
-        listOf("Android/data/com.tencent.tim/Tencent/TIMfile_recv", "Tencent/TIMfile_recv")
-            .joinToString(relativePathSeparator), true
-    ),
-    StandardDirectory(
-        R.drawable.wechat_icon_white_24dp, R.string.navigation_standard_directory_wechat,
-        listOf("Android/data/com.tencent.mm/MicroMsg/Download", "Tencent/MicroMsg/Download")
-            .joinToString(relativePathSeparator), true
-    )
-)
-
-internal fun getExternalStorageDirectory(relativePath: String): String =
-    @Suppress("DEPRECATION")
-    Environment.getExternalStoragePublicDirectory(relativePath).path
 
 private val bookmarkDirectoryItems: List<NavigationItem>
     @Size(min = 0)
@@ -339,10 +198,23 @@ private class BookmarkDirectoryItem(
     override val id: Long
         get() = bookmarkDirectory.id
 
-    @DrawableRes
-    override val iconRes: Int = R.drawable.directory_icon_white_24dp
+    override val iconRes: Int
+        @DrawableRes
+        get() =
+            @Suppress("DEPRECATION")
+            if (path == Paths.get(
+                    Environment.getExternalStoragePublicDirectory(
+                        Environment.DIRECTORY_DOWNLOADS
+                    ).path
+                )) {
+                R.drawable.download_icon_white_24dp
+            } else {
+                R.drawable.directory_icon_white_24dp
+            }
 
     override fun getTitle(context: Context): String = bookmarkDirectory.name
+
+    override fun getSubtitle(context: Context): String? = path.parent?.toUserFriendlyString()
 
     override fun onLongClick(listener: Listener): Boolean {
         listener.launchIntent(
@@ -353,22 +225,46 @@ private class BookmarkDirectoryItem(
     }
 }
 
-private val menuItems: List<NavigationItem>
-    @Size(3)
+private val collectionItems: List<NavigationItem>
+    get() =
+        FileCollection.entries.filter { it != FileCollection.HIDDEN }.map { CollectionItem(it) } +
+            listOf(
+                IntentMenuItem(
+                    R.drawable.apps_icon_white_24dp, R.string.apps_title,
+                    AppsActivity::class.createIntent()
+                ),
+                IntentMenuItem(
+                    R.drawable.trash_icon_white_24dp, R.string.trash_title,
+                    TrashActivity::class.createIntent()
+                )
+            )
+
+private val toolboxItems: List<NavigationItem>
     get() = listOf(
+        IntentMenuItem(
+            R.drawable.analyzer_icon_white_24dp, R.string.analyzer_title,
+            StorageAnalyzerActivity::class.createIntent()
+        ),
+        CollectionItem(FileCollection.HIDDEN),
         IntentMenuItem(
             R.drawable.shared_directory_icon_white_24dp, R.string.navigation_ftp_server,
             FtpServerActivity::class.createIntent()
-        ),
-        IntentMenuItem(
-            R.drawable.settings_icon_white_24dp, R.string.navigation_settings,
-            SettingsActivity::class.createIntent()
-        ),
-        IntentMenuItem(
-            R.drawable.about_icon_white_24dp, R.string.navigation_about,
-            AboutActivity::class.createIntent()
         )
     )
+
+private class CollectionItem(
+    private val collection: FileCollection
+) : MenuItem(collection.iconRes, collection.titleRes) {
+    override val id: Long
+        get() = "FileCollection.${collection.name}".hashCode().toLong()
+
+    override fun isChecked(listener: Listener): Boolean = listener.currentCollection == collection
+
+    override fun onClick(listener: Listener) {
+        listener.showCollection(collection)
+        listener.closeNavigationDrawer()
+    }
+}
 
 private abstract class MenuItem(
     @DrawableRes override val iconRes: Int,

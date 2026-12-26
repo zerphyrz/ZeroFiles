@@ -34,6 +34,13 @@ class NavigationRecyclerView : RecyclerView {
     private var insetStart = 0
     private var insetTop = 0
 
+    /** The first item is responsible for the top window inset. */
+    var onInsetTopChanged: ((Int) -> Unit)? = null
+        set(value) {
+            field = value
+            value?.invoke(insetTop)
+        }
+
     constructor(context: Context) : super(context)
 
     constructor(context: Context, attrs: AttributeSet?) : super(context, attrs)
@@ -45,7 +52,7 @@ class NavigationRecyclerView : RecyclerView {
     ) : super(context, attrs, defStyleAttr)
 
     init {
-        updatePadding(top = verticalPadding, bottom = verticalPadding)
+        updatePadding(bottom = verticalPadding)
         fitsSystemWindows = true
         setWillNotDraw(false)
     }
@@ -76,9 +83,10 @@ class NavigationRecyclerView : RecyclerView {
         val paddingRight = if (isLayoutDirectionRtl) insetStart else 0
         insetTop = insets.systemWindowInsetTop
         setPadding(
-            paddingLeft, verticalPadding + insetTop, paddingRight,
+            paddingLeft, 0, paddingRight,
             verticalPadding + insets.systemWindowInsetBottom
         )
+        onInsetTopChanged?.invoke(insetTop)
         requestLayout()
         return insets.replaceSystemWindowInsets(
             insets.systemWindowInsetLeft - paddingLeft, 0,

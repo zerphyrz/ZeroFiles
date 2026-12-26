@@ -25,7 +25,9 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textAppearance="@style/TextAppearance.Design.Tab"
-        app:textAllCaps="false" />
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:textAllCaps="true" />
 
     <ImageView
         android:id="@+id/arrowImage"

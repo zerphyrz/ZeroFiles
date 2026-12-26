@@ -16,7 +16,7 @@ import me.zhanghai.android.files.colorpicker.BaseColorPreference
 import me.zhanghai.android.files.colorpicker.ColorPreferenceDialogFragment
 import me.zhanghai.android.files.compat.getColorCompat
 
-class ThemeColorPreference : BaseColorPreference {
+open class ThemeColorPreference : BaseColorPreference {
     private lateinit var _stringValue: String
     var stringValue: String
         get() = _stringValue
@@ -34,6 +34,9 @@ class ThemeColorPreference : BaseColorPreference {
         // appearance.
         @ColorInt
         get() {
+            if (!isValueBoundOnce) {
+                return entryValues[stringValue.toInt()]
+            }
             var initialValue = initialValue
             if (initialValue == null) {
                 initialValue = entryValues[stringValue.toInt()]
@@ -50,8 +53,14 @@ class ThemeColorPreference : BaseColorPreference {
         @ColorInt
         get() = entryValues[defaultStringValue.toInt()]
 
-    override var entryValues: IntArray
-        private set
+    final override val entryValues: IntArray by lazy { createEntryValues() }
+
+    // Whether the shown value should stay the same until the activity is restarted.
+    protected open val isValueBoundOnce: Boolean
+        get() = true
+
+    protected open fun createEntryValues(): IntArray =
+        ThemeColor.entries.map { context.getColorCompat(it.resourceId) }.toIntArray()
 
     constructor(context: Context) : super(context)
 
@@ -67,11 +76,6 @@ class ThemeColorPreference : BaseColorPreference {
         @AttrRes defStyleAttr: Int,
         @StyleRes defStyleRes: Int
     ) : super(context, attrs, defStyleAttr, defStyleRes)
-
-    init {
-        val context = context
-        entryValues = ThemeColor.entries.map { context.getColorCompat(it.resourceId) }.toIntArray()
-    }
 
     override fun onGetDefaultValue(a: TypedArray, index: Int): Any? =
         a.getString(index).also { defaultStringValue = it!! }

@@ -5,7 +5,6 @@
     <color name="material_pink">@color/material_pink_500</color>
     <color name="material_purple">@color/material_purple_500</color>
     <color name="material_deep_purple">@color/material_deep_purple_500</color>
-    <color name="material_indigo">@color/material_indigo_500</color>
     <color name="material_blue">@color/material_blue_500</color>
     <color name="material_light_blue">@color/material_light_blue_500</color>
     <color name="material_cyan">@color/material_cyan_500</color>

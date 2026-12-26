@@ -9,7 +9,6 @@ enum class ThemeColor(@ColorRes val resourceId: Int) {
     MATERIAL_PINK(R.color.material_pink),
     MATERIAL_PURPLE(R.color.material_purple),
     MATERIAL_DEEP_PURPLE(R.color.material_deep_purple),
-    MATERIAL_INDIGO(R.color.material_indigo),
     MATERIAL_BLUE(R.color.material_blue),
     MATERIAL_LIGHT_BLUE(R.color.material_light_blue),
     MATERIAL_CYAN(R.color.material_cyan),
@@ -23,5 +22,5 @@ enum class ThemeColor(@ColorRes val resourceId: Int) {
     MATERIAL_DEEP_ORANGE(R.color.material_deep_orange),
     MATERIAL_BROWN(R.color.material_brown),
     MATERIAL_GREY(R.color.material_grey),
-    MATERIAL_BLUE_GREY(R.color.material_blue_grey)
+    MATERIAL_BLUE_GREY(R.color.material_blue_grey);
 }

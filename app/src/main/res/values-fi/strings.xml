@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Sulje</string>
     <string name="copy">Kopioi</string>
@@ -240,7 +239,6 @@
     <string name="file_create_file_title">Uusi tiedosto</string>
     <string name="file_create_directory_title">Uusi kansio</string>
 
-    <string name="file_list_title">Tiedostot</string>
     <plurals name="file_list_subtitle_directory_count_format">
         <item quantity="one">%1$,d kansio</item>
         <item quantity="other">%1$,d kansiota</item>
@@ -455,19 +453,6 @@
     <string name="storage_edit_smb_server_add">Lisää</string>
     <string name="navigation_storage_subtitle_format">%1$s/%2$s vapaana</string>
     <string name="navigation_add_storage">Lisää tallennustila…</string>
-    <string name="navigation_standard_directory_alarms">Hälytykset</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Dokumentit</string>
-    <string name="navigation_standard_directory_downloads">Lataukset</string>
-    <string name="navigation_standard_directory_movies">Elokuvat</string>
-    <string name="navigation_standard_directory_music">Musiikki</string>
-    <string name="navigation_standard_directory_notifications">Ilmoitukset</string>
-    <string name="navigation_standard_directory_pictures">Kuvat</string>
-    <string name="navigation_standard_directory_podcasts">Podcastit</string>
-    <string name="navigation_standard_directory_ringtones">Soittoäänet</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_name">Nimi</string>
     <string name="navigation_edit_bookmark_directory_path">Polku</string>
     <string name="image_viewer_title">Kuvan katselija</string>
@@ -499,11 +484,7 @@
     <string name="ftp_server_home_directory_title">Juurihakemisto</string>
     <string name="ftp_server_writable_title">Salli kirjoittaminen</string>
     <string name="settings_title">Asetukset</string>
-    <string name="settings_interface_title">Käyttöliittymä</string>
     <string name="settings_locale_title">Kieli</string>
-    <string name="settings_theme_color_title">Teemaväri</string>
-    <string name="settings_theme_color_summary">Eniten näytetty väri sovelluksessa</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Yötila</string>
     <string-array name="settings_night_mode_entries">
         <item>Seuraa järjestelmää</item>
@@ -521,11 +502,7 @@
         <item>Lyhennä lopusta</item>
         <item>Marquee</item>
     </string-array>
-    <string name="settings_behavior_title">Toiminta</string>
     <string name="settings_default_directory_title">Oletuskansio</string>
-    <string name="settings_standard_directories_title">Standardihakemistot</string>
-    <string name="settings_standard_directories_summary_empty">Standardihakemistoja ei ole otettu käyttöön</string>
-    <string name="settings_bookmark_directory_screenshots">Kuvakaappaukset</string>
     <string name="settings_bookmark_directories_title">Kirjanmerkkikansiot</string>
     <string name="settings_bookmark_directories_summary_empty">Ei kirjanmerkkikansioita</string>
     <string name="settings_root_strategy_title">Root-käyttöoikeus</string>
@@ -552,9 +529,11 @@
     <string name="about_version_title">Versio</string>
     <string name="about_github_title">Avaa GitHubissa</string>
     <string name="about_licenses_title">Lisenssit</string>
-    <string name="about_privacy_policy_title">Tietosuojaseloste</string>
     <string name="about_author_title">Tekijä</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Seuraa GitHubissa</string>
-    <string name="about_author_twitter_title">Seuraa Twitterissä</string>
+    <string name="shortcut_downloads_title">Lataukset</string>
+    <string name="bookmark_downloads">Lataukset</string>
+    <string name="collection_documents">Dokumentit</string>
+    <string name="collection_music">Musiikki</string>
 </resources>

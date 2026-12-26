@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Zavřít</string>
     <string name="copy">Kopírovat</string>
@@ -310,7 +309,6 @@
     <string name="file_create_file_title">Nový soubor</string>
     <string name="file_create_directory_title">Nová složka</string>
 
-    <string name="file_list_title">Soubory</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Vybrat soubor</item>
         <item quantity="few">Vybrat soubory</item>
@@ -616,19 +614,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$svolných z %2$s</string>
     <string name="navigation_add_storage">Přidat úložiště…</string>
-    <string name="navigation_standard_directory_alarms">Budíky</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Dokumenty</string>
-    <string name="navigation_standard_directory_downloads">Stahování</string>
-    <string name="navigation_standard_directory_movies">Filmy</string>
-    <string name="navigation_standard_directory_music">Hudba</string>
-    <string name="navigation_standard_directory_notifications">Oznámení</string>
-    <string name="navigation_standard_directory_pictures">Obrázky</string>
-    <string name="navigation_standard_directory_podcasts">Podcasty</string>
-    <string name="navigation_standard_directory_ringtones">Vyzvánění</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Založená složka</string>
     <string name="navigation_edit_bookmark_directory_name">Název</string>
     <string name="navigation_edit_bookmark_directory_path">Cesta</string>
@@ -668,11 +653,7 @@
     <string name="ftp_server_home_directory_title">Složka Root</string>
     <string name="ftp_server_writable_title">Povolit zapisování</string>
     <string name="settings_title">Nastavení</string>
-    <string name="settings_interface_title">Rozhraní</string>
     <string name="settings_locale_title">Jazyk</string>
-    <string name="settings_theme_color_title">Barva motivu</string>
-    <string name="settings_theme_color_summary">Barva, která se v aplikaci vyskytuje nejvíce</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Noční režim</string>
     <string-array name="settings_night_mode_entries">
         <item>Podle systému</item>
@@ -690,11 +671,7 @@
         <item>Zobrazit od začátku</item>
         <item>Posouvání názvu</item>
     </string-array>
-    <string name="settings_behavior_title">Chování</string>
     <string name="settings_default_directory_title">Výchozí složka</string>
-    <string name="settings_standard_directories_title">Standardní složky</string>
-    <string name="settings_standard_directories_summary_empty">Nejsou povoleny žádné standartní složky</string>
-    <string name="settings_bookmark_directory_screenshots">Snímky obrazovky</string>
     <string name="settings_bookmark_directories_title">Založené složky</string>
     <string name="settings_bookmark_directories_summary_empty">Žádné založené složky</string>
     <string name="settings_root_strategy_title">Režim přístupu root</string>
@@ -724,9 +701,11 @@
     <string name="about_version_title">Verze</string>
     <string name="about_github_title">Podívat se na GitHubu</string>
     <string name="about_licenses_title">Licence</string>
-    <string name="about_privacy_policy_title">Zásady ochrany soukromí</string>
     <string name="about_author_title">Autor</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Sledovat na GitHubu</string>
-    <string name="about_author_twitter_title">Sledovat na Twitteru</string>
+    <string name="shortcut_downloads_title">Stahování</string>
+    <string name="bookmark_downloads">Stahování</string>
+    <string name="collection_documents">Dokumenty</string>
+    <string name="collection_music">Hudba</string>
 </resources>

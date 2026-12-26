@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Tutup</string>
     <string name="copy">Salin</string>
@@ -238,7 +237,6 @@
     <string name="file_create_file_title">Berkas baru</string>
     <string name="file_create_directory_title">Folder baru</string>
 
-    <string name="file_list_title">File</string>
     <plurals name="file_list_title_open_file">
         <item quantity="other">Pilih berkas</item>
     </plurals>
@@ -530,19 +528,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s kosong dari %2$s</string>
     <string name="navigation_add_storage">Tambah penyimpanan…</string>
-    <string name="navigation_standard_directory_alarms">Alarm</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Dokumen</string>
-    <string name="navigation_standard_directory_downloads">Unduhan</string>
-    <string name="navigation_standard_directory_movies">Movie</string>
-    <string name="navigation_standard_directory_music">Musik</string>
-    <string name="navigation_standard_directory_notifications">Notifikasi</string>
-    <string name="navigation_standard_directory_pictures">Gambar</string>
-    <string name="navigation_standard_directory_podcasts">Podcast</string>
-    <string name="navigation_standard_directory_ringtones">Nada dering</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Folder markah</string>
     <string name="navigation_edit_bookmark_directory_name">Nama</string>
     <string name="navigation_edit_bookmark_directory_path">Jalur</string>
@@ -582,11 +567,7 @@
     <string name="ftp_server_home_directory_title">Folder root</string>
     <string name="ftp_server_writable_title">Izinkan menyimpan</string>
     <string name="settings_title">Pengaturan</string>
-    <string name="settings_interface_title">Antarmuka</string>
     <string name="settings_locale_title">Bahasa</string>
-    <string name="settings_theme_color_title">Warna tema</string>
-    <string name="settings_theme_color_summary">Warna yang muncul paling sering di dalam apl</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Mode malam</string>
     <string-array name="settings_night_mode_entries">
         <item>Ikuti sistem</item>
@@ -604,11 +585,7 @@
         <item>Elipsis di akhir</item>
         <item>Marquee</item>
     </string-array>
-    <string name="settings_behavior_title">Perilaku</string>
     <string name="settings_default_directory_title">Folder default</string>
-    <string name="settings_standard_directories_title">Folder standar</string>
-    <string name="settings_standard_directories_summary_empty">Tidak ada folder standar yang diaktifkan</string>
-    <string name="settings_bookmark_directory_screenshots">Screenshot</string>
     <string name="settings_bookmark_directories_title">Folder bookmark</string>
     <string name="settings_bookmark_directories_summary_empty">Tidak ada folder bookmark</string>
     <string name="settings_root_strategy_title">Mode akses root</string>
@@ -635,9 +612,11 @@
     <string name="about_version_title">Versi</string>
     <string name="about_github_title">Lihat di GitHub</string>
     <string name="about_licenses_title">Lisensi</string>
-    <string name="about_privacy_policy_title">Kebijakan privasi</string>
     <string name="about_author_title">Pengembang</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Ikuti di GitHub</string>
-    <string name="about_author_twitter_title">Ikuti di Twitter</string>
+    <string name="shortcut_downloads_title">Unduhan</string>
+    <string name="bookmark_downloads">Unduhan</string>
+    <string name="collection_documents">Dokumen</string>
+    <string name="collection_music">Musik</string>
 </resources>

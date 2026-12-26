@@ -11,6 +11,7 @@ import android.graphics.drawable.Drawable
 import androidx.annotation.DrawableRes
 import java8.nio.file.Path
 import me.zhanghai.android.files.compat.getDrawableCompat
+import me.zhanghai.android.files.filelist.FileCollection
 
 abstract class NavigationItem {
     abstract val id: Long
@@ -24,6 +25,8 @@ abstract class NavigationItem {
 
     open fun getSubtitle(context: Context): String? = null
 
+    open fun getStorageSpace(): StorageSpace? = null
+
     open fun isChecked(listener: Listener): Boolean = false
 
     abstract fun onClick(listener: Listener)
@@ -32,8 +35,10 @@ abstract class NavigationItem {
 
     interface Listener {
         val currentPath: Path
+        val currentCollection: FileCollection?
         fun navigateTo(path: Path)
         fun navigateToRoot(path: Path)
+        fun showCollection(collection: FileCollection)
         fun launchIntent(intent: Intent)
         fun closeNavigationDrawer()
     }

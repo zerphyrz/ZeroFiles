@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Materyal Dosyalar</string>
 
     <string name="close">Kapat</string>
     <string name="copy">Kopyala</string>
@@ -238,7 +237,6 @@
     <string name="file_create_file_title">Yeni dosya</string>
     <string name="file_create_directory_title">Yeni klasör</string>
 
-    <string name="file_list_title">Dosyalar</string>
     <plurals name="file_list_subtitle_directory_count_format">
         <item quantity="one">%1$,d klasör</item>
         <item quantity="other">%1$,d klasör</item>
@@ -445,19 +443,6 @@
     <string name="storage_edit_smb_server_add">Ekle</string>
     <string name="navigation_storage_subtitle_format">%2$s alandan %1$s boş</string>
     <string name="navigation_add_storage">Depolama ekle…</string>
-    <string name="navigation_standard_directory_alarms">Alarmlar</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Belgeler</string>
-    <string name="navigation_standard_directory_downloads">İndirilenler</string>
-    <string name="navigation_standard_directory_movies">Filmler</string>
-    <string name="navigation_standard_directory_music">Müzik</string>
-    <string name="navigation_standard_directory_notifications">Bildirimler</string>
-    <string name="navigation_standard_directory_pictures">Resimler</string>
-    <string name="navigation_standard_directory_podcasts">Podcast\'ler</string>
-    <string name="navigation_standard_directory_ringtones">Zil sesleri</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Yer işareti klasörü</string>
     <string name="navigation_edit_bookmark_directory_name">İsim</string>
     <string name="navigation_edit_bookmark_directory_path">Yol</string>
@@ -489,10 +474,6 @@
     <string name="ftp_server_home_directory_title">Kök klasör</string>
     <string name="ftp_server_writable_title">Yazmaya izin ver</string>
     <string name="settings_title">Ayarlar</string>
-    <string name="settings_interface_title">Arayüz</string>
-    <string name="settings_theme_color_title">Tema rengi</string>
-    <string name="settings_theme_color_summary">Uygulamada en sık görünen renk</string>
-    <string name="settings_material_design_3_title">Materyal Tasarım 3</string>
     <string name="settings_night_mode_title">Gece modu</string>
     <string-array name="settings_night_mode_entries">
         <item>Sistemi takip et</item>
@@ -510,11 +491,7 @@
         <item>Sondan kısalt</item>
         <item>Kayan yazı (Hepsi)</item>
     </string-array>
-    <string name="settings_behavior_title">Davranış</string>
     <string name="settings_default_directory_title">Varsayılan klasör</string>
-    <string name="settings_standard_directories_title">Standart klasörler</string>
-    <string name="settings_standard_directories_summary_empty">Hiçbir standart klasör etkinleştirilmedi</string>
-    <string name="settings_bookmark_directory_screenshots">Ekran görüntüleri</string>
     <string name="settings_bookmark_directories_title">Yer işareti klasörleri</string>
     <string name="settings_bookmark_directories_summary_empty">Yer işareti klasörü yok</string>
     <string name="settings_root_strategy_title">Kök erişim modu</string>
@@ -541,9 +518,11 @@
     <string name="about_version_title">Sürüm</string>
     <string name="about_github_title">GitHub\'da görüntüle</string>
     <string name="about_licenses_title">Lisanslar</string>
-    <string name="about_privacy_policy_title">Gizlilik politikası</string>
     <string name="about_author_title">Yazar</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">GitHub\'da takip edin</string>
-    <string name="about_author_twitter_title">Twitter\'da takip edin</string>
+    <string name="shortcut_downloads_title">İndirilenler</string>
+    <string name="bookmark_downloads">İndirilenler</string>
+    <string name="collection_documents">Belgeler</string>
+    <string name="collection_music">Müzik</string>
 </resources>

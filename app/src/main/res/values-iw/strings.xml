@@ -9,7 +9,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="MissingQuantity">
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">סגירה</string>
     <string name="copy">העתקה</string>
@@ -288,7 +287,6 @@
     <string name="file_create_file_title">קובץ חדש</string>
     <string name="file_create_directory_title">תיקיה חדשה</string>
 
-    <string name="file_list_title">קבצים</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">בחירת קובץ</item>
         <item quantity="two">בחירת קבצים</item>
@@ -594,19 +592,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s פנוי מתוך %2$s</string>
     <string name="navigation_add_storage">הוספת אחסון…</string>
-    <string name="navigation_standard_directory_alarms">אזעקה</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">מסמכים</string>
-    <string name="navigation_standard_directory_downloads">הורדות</string>
-    <string name="navigation_standard_directory_movies">סרטים</string>
-    <string name="navigation_standard_directory_music">מוזיקה</string>
-    <string name="navigation_standard_directory_notifications">התראות</string>
-    <string name="navigation_standard_directory_pictures">תמונות</string>
-    <string name="navigation_standard_directory_podcasts">הסכתים</string>
-    <string name="navigation_standard_directory_ringtones">צלילים</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">תיקיית סימניות</string>
     <string name="navigation_edit_bookmark_directory_name">שם</string>
     <string name="navigation_edit_bookmark_directory_path">נתיב</string>
@@ -646,11 +631,7 @@
     <string name="ftp_server_home_directory_title">תיקיית שורש</string>
     <string name="ftp_server_writable_title">איפשור כתיבה</string>
     <string name="settings_title">הגדרות</string>
-    <string name="settings_interface_title">ממשק</string>
     <string name="settings_locale_title">שפה</string>
-    <string name="settings_theme_color_title">צבע ערכת נושא</string>
-    <string name="settings_theme_color_summary">צבע המופיע בתדירות הגבוהה ביותר ביישום</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">מצב לילה</string>
     <string-array name="settings_night_mode_entries">
         <item>כמו במערכת</item>
@@ -668,11 +649,7 @@
         <item>סיום אליפסי</item>
         <item>אוהל גדול</item>
     </string-array>
-    <string name="settings_behavior_title">התנהגות</string>
     <string name="settings_default_directory_title">תיקיית ברירת מחדל</string>
-    <string name="settings_standard_directories_title">תיקיות סטנדרטיות</string>
-    <string name="settings_standard_directories_summary_empty">תיקיות סטנדרטיות לא מופעל</string>
-    <string name="settings_bookmark_directory_screenshots">צילומי מסך</string>
     <string name="settings_bookmark_directories_title">תיקיות סימניות</string>
     <string name="settings_bookmark_directories_summary_empty">אין תיקיות סימניות</string>
     <string name="settings_root_strategy_title">מצב גישת שורש</string>
@@ -701,9 +678,11 @@
     <string name="about_version_title">גירסה</string>
     <string name="about_github_title">הצגה ב-GitHub</string>
     <string name="about_licenses_title">רשיונות</string>
-    <string name="about_privacy_policy_title">מדיניות פרטיות</string>
     <string name="about_author_title">יוצר</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">לעקוב ב-GitHub</string>
-    <string name="about_author_twitter_title">לעקוב בטוויטר</string>
+    <string name="shortcut_downloads_title">הורדות</string>
+    <string name="bookmark_downloads">הורדות</string>
+    <string name="collection_documents">מסמכים</string>
+    <string name="collection_music">מוזיקה</string>
 </resources>

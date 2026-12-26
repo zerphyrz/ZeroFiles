@@ -9,7 +9,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ImpliedQuantity">
 
-    <string name="app_name">پرونده‌های متریال</string>
 
     <string name="close">بستن</string>
     <string name="copy">رونوشت</string>
@@ -253,7 +252,6 @@
     <string name="file_create_file_title">پروندهٔ جدید</string>
     <string name="file_create_directory_title">شاخهٔ جدید</string>
 
-    <string name="file_list_title">پرونده‌ها</string>
     <plurals name="file_list_subtitle_directory_count_format">
         <item quantity="one">%1$,d شاخه</item>
         <item quantity="other">%1$,d شاخه</item>
@@ -466,19 +464,6 @@
     <string name="storage_edit_smb_server_add">افزودن</string>
     <string name="navigation_storage_subtitle_format">%1$s آزاد از %2$s</string>
     <string name="navigation_add_storage">افزودن ذخیره‌ساز…</string>
-    <string name="navigation_standard_directory_alarms">زنگ‌ها</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">اسناد</string>
-    <string name="navigation_standard_directory_downloads">بارگیری‌ها</string>
-    <string name="navigation_standard_directory_movies">ویدیوها</string>
-    <string name="navigation_standard_directory_music">آهنگ‌ها</string>
-    <string name="navigation_standard_directory_notifications">آگاهی‌ها</string>
-    <string name="navigation_standard_directory_pictures">تصویرها</string>
-    <string name="navigation_standard_directory_podcasts">پادکست‌ها</string>
-    <string name="navigation_standard_directory_ringtones">آهنگ‌های زنگ</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">شاخهٔ نشانک</string>
     <string name="navigation_edit_bookmark_directory_name">نام</string>
     <string name="navigation_edit_bookmark_directory_path">مسیر</string>
@@ -510,10 +495,6 @@
     <string name="ftp_server_home_directory_title">شاخهٔ ریشه</string>
     <string name="ftp_server_writable_title">اجازهٔ نوشتن</string>
     <string name="settings_title">تنظیمات</string>
-    <string name="settings_interface_title">رابط</string>
-    <string name="settings_theme_color_title">رنگ زمینه</string>
-    <string name="settings_theme_color_summary">رنگی که بیشتر در برنامه ظاهر می‌شود</string>
-    <string name="settings_material_design_3_title">طراحی متریال ۳</string>
     <string name="settings_night_mode_title">حالت شب</string>
     <string-array name="settings_night_mode_entries">
         <item>پی‌روی از سامانه</item>
@@ -531,11 +512,7 @@
         <item>پیچاندن انتها</item>
         <item>متحرک</item>
     </string-array>
-    <string name="settings_behavior_title">رفتار</string>
     <string name="settings_default_directory_title">شاخهٔ پیش‌گزیده</string>
-    <string name="settings_standard_directories_title">شاخه‌های استاندارد</string>
-    <string name="settings_standard_directories_summary_empty">هیچ شاخهٔ استانداردی به کار انداخته نشده است</string>
-    <string name="settings_bookmark_directory_screenshots">نماگرفت‌ها</string>
     <string name="settings_bookmark_directories_title">شاخه‌های نشان شده</string>
     <string name="settings_bookmark_directories_summary_empty">بدون شاخهٔ نشان شده</string>
     <string name="settings_root_strategy_title">حالت دسترسی ریشه</string>
@@ -562,9 +539,11 @@
     <string name="about_version_title">نگارش</string>
     <string name="about_github_title">دیدن در گیت‌هاب</string>
     <string name="about_licenses_title">پروانه‌ها</string>
-    <string name="about_privacy_policy_title">سیاست حفظ حریم خصوصی</string>
     <string name="about_author_title">نویسنده</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">پی‌گیری در گیت‌هاب</string>
-    <string name="about_author_twitter_title">پی‌گیری در توییتر</string>
+    <string name="shortcut_downloads_title">بارگیری‌ها</string>
+    <string name="bookmark_downloads">بارگیری‌ها</string>
+    <string name="collection_documents">اسناد</string>
+    <string name="collection_music">آهنگ‌ها</string>
 </resources>

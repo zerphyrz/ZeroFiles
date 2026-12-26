@@ -7,7 +7,6 @@ CUSTOM_COLORS=(
     material_pink
     material_purple
     material_deep_purple
-    material_indigo
     material_blue
     material_light_blue
     material_cyan
@@ -29,7 +28,6 @@ CUSTOM_COLORS_LIGHT=(
     material_pink_500
     material_purple_500
     material_deep_purple_500
-    material_indigo_500
     material_blue_500
     material_light_blue_500
     material_cyan_500
@@ -51,7 +49,6 @@ CUSTOM_COLORS_DARK=(
     material_pink_300
     material_purple_300
     material_deep_purple_300
-    material_indigo_300
     material_blue_300
     material_light_blue_300
     material_cyan_300
@@ -68,7 +65,6 @@ CUSTOM_COLORS_DARK=(
     material_blue_grey_300
 )
 CUSTOM_COLORS_XML='../app/src/main/res/values/colors_custom.xml'
-CUSTOM_COLORS_NIGHT_XML='../app/src/main/res/values-night/colors_custom.xml'
 THEME_SUFFIXES=(
     ''
     .Translucent
@@ -94,25 +90,6 @@ for color_index in "${!CUSTOM_COLORS[@]}"; do
 EOF
 done
 cat >>"${CUSTOM_COLORS_XML}" <<EOF
-</resources>
-EOF
-
-cat >"${CUSTOM_COLORS_NIGHT_XML}" <<EOF
-<?xml version="1.0" encoding="utf-8"?>
-
-<resources>
-EOF
-for color_index in "${!CUSTOM_COLORS[@]}"; do
-    color="${CUSTOM_COLORS[color_index]}"
-    if [[ "${color}" == 'color_primary' ]]; then
-        continue
-    fi
-    dark_color="${CUSTOM_COLORS_DARK[color_index]}"
-    cat >>"${CUSTOM_COLORS_NIGHT_XML}" <<EOF
-    <color name="${color}">@color/${dark_color}</color>
-EOF
-done
-cat >>"${CUSTOM_COLORS_NIGHT_XML}" <<EOF
 </resources>
 EOF
 
@@ -161,10 +138,16 @@ EOF
 for color_index in "${!CUSTOM_COLORS[@]}"; do
     for theme_suffix in "${THEME_SUFFIXES[@]}"; do
         color="${CUSTOM_COLORS[color_index]}"
+        if [[ "${theme_suffix}" == '.Immersive' ]]; then
+            app_bar_color='@color/dark_50_percent'
+        else
+            app_bar_color='@color/color_app_bar_surface_black'
+        fi
         cat >>"${CUSTOM_THEMES_NIGHT_XML}" <<EOF
     <style name="Theme.MaterialFiles${theme_suffix}.${color}.Black">
         <item name="colorPrimaryDark">@color/color_primary_dark_black</item>
         <item name="colorSurface">@android:color/black</item>
+        <item name="colorAppBarSurface">${app_bar_color}</item>
     </style>
 EOF
     done

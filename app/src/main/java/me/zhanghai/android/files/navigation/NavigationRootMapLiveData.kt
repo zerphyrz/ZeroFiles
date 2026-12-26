@@ -18,6 +18,7 @@ object NavigationRootMapLiveData : MediatorLiveData<Map<Path, NavigationRoot>>()
 
     private fun loadValue() {
         value = NavigationItemListLiveData.valueCompat
+            .flatMap { it.items }
             .mapNotNull { it as? NavigationRoot }
             .associateBy { it.path }
     }

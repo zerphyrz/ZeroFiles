@@ -7,6 +7,7 @@ package me.zhanghai.android.files.filelist
 
 import android.content.Context
 import android.content.Intent
+import android.os.AsyncTask
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
@@ -15,9 +16,12 @@ import androidx.fragment.app.commit
 import java8.nio.file.Path
 import me.zhanghai.android.files.app.AppActivity
 import me.zhanghai.android.files.file.MimeType
+import me.zhanghai.android.files.settings.Settings
+import me.zhanghai.android.files.trash.Trash
 import me.zhanghai.android.files.util.createIntent
 import me.zhanghai.android.files.util.extraPath
 import me.zhanghai.android.files.util.putArgs
+import me.zhanghai.android.files.util.valueCompat
 
 class FileListActivity : AppActivity() {
     private lateinit var fragment: FileListFragment
@@ -30,10 +34,16 @@ class FileListActivity : AppActivity() {
         if (savedInstanceState == null) {
             fragment = FileListFragment().putArgs(FileListFragment.Args(intent))
             supportFragmentManager.commit { add(android.R.id.content, fragment) }
+            deleteExpiredTrash()
         } else {
             fragment = supportFragmentManager.findFragmentById(android.R.id.content)
                 as FileListFragment
         }
+    }
+
+    private fun deleteExpiredTrash() {
+        val days = Settings.TRASH_AUTO_DELETE.valueCompat.days ?: return
+        AsyncTask.THREAD_POOL_EXECUTOR.execute { Trash.deleteExpired(days) }
     }
 
     override fun onKeyShortcut(keyCode: Int, event: KeyEvent): Boolean {

@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">閉じる</string>
     <string name="copy">コピー</string>
@@ -238,7 +237,6 @@
     <string name="file_create_file_title">新しいファイル</string>
     <string name="file_create_directory_title">新しいフォルダ</string>
 
-    <string name="file_list_title">ファイル</string>
     <plurals name="file_list_title_open_file">
         <item quantity="other">ファイルを選択</item>
     </plurals>
@@ -532,19 +530,6 @@
 
     <string name="navigation_storage_subtitle_format">空き容量 %1$s / %2$s</string>
     <string name="navigation_add_storage">ストレージを追加…</string>
-    <string name="navigation_standard_directory_alarms">アラーム</string>
-    <string name="navigation_standard_directory_dcim">写真</string>
-    <string name="navigation_standard_directory_documents">ドキュメント</string>
-    <string name="navigation_standard_directory_downloads">ダウンロード</string>
-    <string name="navigation_standard_directory_movies">動画</string>
-    <string name="navigation_standard_directory_music">音声</string>
-    <string name="navigation_standard_directory_notifications">通知</string>
-    <string name="navigation_standard_directory_pictures">画像</string>
-    <string name="navigation_standard_directory_podcasts">ポッドキャスト</string>
-    <string name="navigation_standard_directory_ringtones">着信音</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">ブックマークフォルダ</string>
     <string name="navigation_edit_bookmark_directory_name">名前</string>
     <string name="navigation_edit_bookmark_directory_path">パス</string>
@@ -584,11 +569,7 @@
     <string name="ftp_server_home_directory_title">Root フォルダ</string>
     <string name="ftp_server_writable_title">書き込みを許可</string>
     <string name="settings_title">設定</string>
-    <string name="settings_interface_title">外観</string>
     <string name="settings_locale_title">言語</string>
-    <string name="settings_theme_color_title">テーマカラー</string>
-    <string name="settings_theme_color_summary">アプリ内で優先して使用する色です</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">夜間モード</string>
     <string-array name="settings_night_mode_entries">
         <item>システム設定に従う</item>
@@ -606,11 +587,7 @@
         <item>末尾を省略</item>
         <item>スクロール</item>
     </string-array>
-    <string name="settings_behavior_title">動作</string>
     <string name="settings_default_directory_title">デフォルトのフォルダ</string>
-    <string name="settings_standard_directories_title">標準フォルダ</string>
-    <string name="settings_standard_directories_summary_empty">標準フォルダが有効化されていません</string>
-    <string name="settings_bookmark_directory_screenshots">スクリーンショット</string>
     <string name="settings_bookmark_directories_title">ブックマークフォルダ</string>
     <string name="settings_bookmark_directories_summary_empty">ブックマークフォルダがありません</string>
     <string name="settings_root_strategy_title">Root アクセスモード</string>
@@ -637,9 +614,11 @@
     <string name="about_version_title">バージョン</string>
     <string name="about_github_title">GitHub で見る</string>
     <string name="about_licenses_title">ライセンス</string>
-    <string name="about_privacy_policy_title">プライバシーポリシー</string>
     <string name="about_author_title">開発者</string>
     <string name="about_author_name_title">張海</string>
     <string name="about_author_github_title">GitHub でフォロー</string>
-    <string name="about_author_twitter_title">Twitter でフォロー</string>
+    <string name="shortcut_downloads_title">ダウンロード</string>
+    <string name="bookmark_downloads">ダウンロード</string>
+    <string name="collection_documents">ドキュメント</string>
+    <string name="collection_music">音声</string>
 </resources>

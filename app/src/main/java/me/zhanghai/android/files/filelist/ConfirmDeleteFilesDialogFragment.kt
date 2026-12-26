@@ -45,22 +45,44 @@ class ConfirmDeleteFilesDialogFragment : AppCompatDialogFragment() {
             getQuantityString(messageRes, files.size, files.size)
         }
         return MaterialAlertDialogBuilder(requireContext(), theme)
-            .setMessage(message)
-            .setPositiveButton(android.R.string.ok) { _, _ -> listener.deleteFiles(files) }
+            .apply {
+                if (args.canTrash) {
+                    setTitle(R.string.trash_move_title)
+                    setMessage(
+                        if (files.size == 1) {
+                            files.single().name
+                        } else {
+                            getQuantityString(
+                                R.plurals.trash_move_message_format, files.size, files.size
+                            )
+                        }
+                    )
+                    setPositiveButton(R.string.trash_move) { _, _ -> listener.trashFiles(files) }
+                    setNeutralButton(R.string.trash_delete_permanently) { _, _ ->
+                        listener.deleteFiles(files)
+                    }
+                } else {
+                    setMessage(message)
+                    setPositiveButton(R.string.trash_delete_permanently) { _, _ ->
+                        listener.deleteFiles(files)
+                    }
+                }
+            }
             .setNegativeButton(android.R.string.cancel, null)
             .create()
     }
 
     companion object {
-        fun show(files: FileItemSet, fragment: Fragment) {
-            ConfirmDeleteFilesDialogFragment().putArgs(Args(files)).show(fragment)
+        fun show(files: FileItemSet, canTrash: Boolean, fragment: Fragment) {
+            ConfirmDeleteFilesDialogFragment().putArgs(Args(files, canTrash)).show(fragment)
         }
     }
 
     @Parcelize
-    class Args(val files: FileItemSet) : ParcelableArgs
+    class Args(val files: FileItemSet, val canTrash: Boolean) : ParcelableArgs
 
     interface Listener {
         fun deleteFiles(files: FileItemSet)
+        fun trashFiles(files: FileItemSet)
     }
 }

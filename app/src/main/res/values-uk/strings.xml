@@ -9,7 +9,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ImpliedQuantity">
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Закрити</string>
     <string name="copy">Копіювати</string>
@@ -312,7 +311,6 @@
     <string name="file_create_file_title">Новий файл</string>
     <string name="file_create_directory_title">Нова тека</string>
 
-    <string name="file_list_title">Файли</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Вибрати файл</item>
         <item quantity="few">Вибрати файли</item>
@@ -624,19 +622,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s вільно з %2$s</string>
     <string name="navigation_add_storage">Додати сховище…</string>
-    <string name="navigation_standard_directory_alarms">Нагадування</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Документи</string>
-    <string name="navigation_standard_directory_downloads">Завантаження</string>
-    <string name="navigation_standard_directory_movies">Фільми</string>
-    <string name="navigation_standard_directory_music">Музика</string>
-    <string name="navigation_standard_directory_notifications">Сповіщення</string>
-    <string name="navigation_standard_directory_pictures">Фотографії</string>
-    <string name="navigation_standard_directory_podcasts">Подкасти</string>
-    <string name="navigation_standard_directory_ringtones">Рінгтони</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Тека закладки</string>
     <string name="navigation_edit_bookmark_directory_name">Назва</string>
     <string name="navigation_edit_bookmark_directory_path">Шлях</string>
@@ -676,11 +661,7 @@
     <string name="ftp_server_home_directory_title">Тека Root</string>
     <string name="ftp_server_writable_title">Дозволити запис</string>
     <string name="settings_title">Налаштування</string>
-    <string name="settings_interface_title">Інтерфейс</string>
     <string name="settings_locale_title">Мова</string>
-    <string name="settings_theme_color_title">Колір теми</string>
-    <string name="settings_theme_color_summary">Колір, який найчастіше з’являється у застосунку</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Нічний режим</string>
     <string-array name="settings_night_mode_entries">
         <item>Дотримуватись системи</item>
@@ -698,11 +679,7 @@
         <item>Еліпсувати кінець</item>
         <item>\"Бігуча строка\"</item>
     </string-array>
-    <string name="settings_behavior_title">Поведінка</string>
     <string name="settings_default_directory_title">Типова тека</string>
-    <string name="settings_standard_directories_title">Стандартні теки</string>
-    <string name="settings_standard_directories_summary_empty">Нема ввімкнених стандартних тек</string>
-    <string name="settings_bookmark_directory_screenshots">Знімки екрана</string>
     <string name="settings_bookmark_directories_title">Теки закладок</string>
     <string name="settings_bookmark_directories_summary_empty">Нема тек закладок</string>
     <string name="settings_root_strategy_title">Режим доступу root</string>
@@ -732,9 +709,11 @@
     <string name="about_version_title">Версія</string>
     <string name="about_github_title">Переглянути на GitHub</string>
     <string name="about_licenses_title">Ліцензії</string>
-    <string name="about_privacy_policy_title">Політика приватності</string>
     <string name="about_author_title">Автор</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Стежити на GitHub</string>
-    <string name="about_author_twitter_title">Стежити у Twitter</string>
+    <string name="shortcut_downloads_title">Завантаження</string>
+    <string name="bookmark_downloads">Завантаження</string>
+    <string name="collection_documents">Документи</string>
+    <string name="collection_music">Музика</string>
 </resources>

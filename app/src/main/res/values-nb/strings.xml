@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Filer</string>
 
     <string name="close">Lukk</string>
     <string name="copy">Kopiér</string>
@@ -262,7 +261,6 @@
     <string name="file_create_file_title">Ny fil</string>
     <string name="file_create_directory_title">Ny mappe</string>
 
-    <string name="file_list_title">Filer</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Velg en fil</item>
         <item quantity="other">Velg filer</item>
@@ -562,19 +560,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s av %2$s ledig</string>
     <string name="navigation_add_storage">Legg til lagring …</string>
-    <string name="navigation_standard_directory_alarms">Alarmer</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Dokumenter</string>
-    <string name="navigation_standard_directory_downloads">Nedlastinger</string>
-    <string name="navigation_standard_directory_movies">Filmer</string>
-    <string name="navigation_standard_directory_music">Musikk</string>
-    <string name="navigation_standard_directory_notifications">Varsler</string>
-    <string name="navigation_standard_directory_pictures">Bilder</string>
-    <string name="navigation_standard_directory_podcasts">Podcaster</string>
-    <string name="navigation_standard_directory_ringtones">Ringetoner</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Bokmerket mappe</string>
     <string name="navigation_edit_bookmark_directory_name">Navn</string>
     <string name="navigation_edit_bookmark_directory_path">Bane</string>
@@ -614,11 +599,7 @@
     <string name="ftp_server_home_directory_title">Rotmappen</string>
     <string name="ftp_server_writable_title">Tillat skriving</string>
     <string name="settings_title">Innstillinger</string>
-    <string name="settings_interface_title">Grensesnitt</string>
     <string name="settings_locale_title">Språk</string>
-    <string name="settings_theme_color_title">Temafarge</string>
-    <string name="settings_theme_color_summary">Den mest brukte fargen i appen</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Nattmodus</string>
     <string-array name="settings_night_mode_entries">
         <item>Følg systemet</item>
@@ -636,11 +617,7 @@
         <item>Ellipse på slutten</item>
         <item>Rulletekst</item>
     </string-array>
-    <string name="settings_behavior_title">Atferd</string>
     <string name="settings_default_directory_title">Startmappe</string>
-    <string name="settings_standard_directories_title">Standardmapper</string>
-    <string name="settings_standard_directories_summary_empty">Ingen standardmapper er aktivert</string>
-    <string name="settings_bookmark_directory_screenshots">Skjermdumper</string>
     <string name="settings_bookmark_directories_title">Bokmerkede mapper</string>
     <string name="settings_bookmark_directories_summary_empty">Ingen bokmerkede mapper</string>
     <string name="settings_root_strategy_title">Tilgang som rot</string>
@@ -668,9 +645,11 @@
     <string name="about_version_title">Versjon</string>
     <string name="about_github_title">Se på GitHub</string>
     <string name="about_licenses_title">Lisenser</string>
-    <string name="about_privacy_policy_title">Personvernregler</string>
     <string name="about_author_title">Utvikler</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Følg på GitHub</string>
-    <string name="about_author_twitter_title">Følg på Twitter</string>
+    <string name="shortcut_downloads_title">Nedlastinger</string>
+    <string name="bookmark_downloads">Nedlastinger</string>
+    <string name="collection_documents">Dokumenter</string>
+    <string name="collection_music">Musikk</string>
 </resources>

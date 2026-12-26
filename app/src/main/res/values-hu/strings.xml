@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Bezárás</string>
     <string name="copy">Másolás</string>
@@ -262,7 +261,6 @@
     <string name="file_create_file_title">Új fájl</string>
     <string name="file_create_directory_title">Új mappa</string>
 
-    <string name="file_list_title">Fájlok</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Fájl kiválasztása</item>
         <item quantity="other">Fájlok kiválasztása</item>
@@ -562,19 +560,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s szabad ennyiből: %2$s</string>
     <string name="navigation_add_storage">Tároló hozzáadása…</string>
-    <string name="navigation_standard_directory_alarms">Riasztások</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Dokumentumok</string>
-    <string name="navigation_standard_directory_downloads">Letöltések</string>
-    <string name="navigation_standard_directory_movies">Filmek</string>
-    <string name="navigation_standard_directory_music">Zenék</string>
-    <string name="navigation_standard_directory_notifications">Értesítések</string>
-    <string name="navigation_standard_directory_pictures">Képek</string>
-    <string name="navigation_standard_directory_podcasts">Podcastok</string>
-    <string name="navigation_standard_directory_ringtones">Csengőhangok</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Mappa könyvjelzőzése</string>
     <string name="navigation_edit_bookmark_directory_name">Név</string>
     <string name="navigation_edit_bookmark_directory_path">Útvonal</string>
@@ -614,11 +599,7 @@
     <string name="ftp_server_home_directory_title">Gyökérmappa</string>
     <string name="ftp_server_writable_title">Írás engedélyezése</string>
     <string name="settings_title">Beállítások</string>
-    <string name="settings_interface_title">Felület</string>
     <string name="settings_locale_title">Nyelv</string>
-    <string name="settings_theme_color_title">Téma színe</string>
-    <string name="settings_theme_color_summary">A szín, amely a leggyakrabban megjelenik az alkalmazásban</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Éjszakai mód</string>
     <string-array name="settings_night_mode_entries">
         <item>Rendszertéma követése</item>
@@ -636,11 +617,7 @@
         <item>Kipontozás a végén</item>
         <item>Futó szöveg</item>
     </string-array>
-    <string name="settings_behavior_title">Viselkedés</string>
     <string name="settings_default_directory_title">Alapértelmezett mappa</string>
-    <string name="settings_standard_directories_title">Szokásos mappák</string>
-    <string name="settings_standard_directories_summary_empty">A szokásos mappák nem engedélyezettek</string>
-    <string name="settings_bookmark_directory_screenshots">Képernyőképek</string>
     <string name="settings_bookmark_directories_title">Mappák könyvjelzőzése</string>
     <string name="settings_bookmark_directories_summary_empty">Nincsenek könyvjelzőzött mappák</string>
     <string name="settings_root_strategy_title">Root hozzáférési mód</string>
@@ -668,9 +645,11 @@
     <string name="about_version_title">Verzió</string>
     <string name="about_github_title">Megtekintés a GitHubon</string>
     <string name="about_licenses_title">Licencek</string>
-    <string name="about_privacy_policy_title">Adatvédelmi nyilatkozat</string>
     <string name="about_author_title">Szerző</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Követés a GitHubon</string>
-    <string name="about_author_twitter_title">Követés Twitteren</string>
+    <string name="shortcut_downloads_title">Letöltések</string>
+    <string name="bookmark_downloads">Letöltések</string>
+    <string name="collection_documents">Dokumentumok</string>
+    <string name="collection_music">Zenék</string>
 </resources>

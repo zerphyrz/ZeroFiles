@@ -21,14 +21,14 @@ import java8.nio.file.Path
 import me.zhanghai.android.fastscroll.PopupTextProvider
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.coil.AppIconPackageName
-import me.zhanghai.android.files.compat.foregroundCompat
-import me.zhanghai.android.files.compat.getDrawableCompat
 import me.zhanghai.android.files.compat.isSingleLineCompat
 import me.zhanghai.android.files.databinding.FileItemGridBinding
 import me.zhanghai.android.files.databinding.FileItemListBinding
 import me.zhanghai.android.files.file.FileItem
 import me.zhanghai.android.files.file.fileSize
 import me.zhanghai.android.files.file.formatShort
+import me.zhanghai.android.files.file.formatLong
+import me.zhanghai.android.files.file.icon
 import me.zhanghai.android.files.file.iconRes
 import me.zhanghai.android.files.file.isApk
 import me.zhanghai.android.files.provider.archive.isArchivePath
@@ -37,8 +37,9 @@ import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.ui.AnimatedListAdapter
 import me.zhanghai.android.files.ui.CheckableForegroundLinearLayout
 import me.zhanghai.android.files.ui.CheckableItemBackground
-import me.zhanghai.android.files.util.isMaterial3Theme
+import me.zhanghai.android.files.util.getIconTileColor
 import me.zhanghai.android.files.util.layoutInflater
+import me.zhanghai.android.files.util.setIconTileColor
 import me.zhanghai.android.files.util.valueCompat
 import java.util.Locale
 
@@ -74,6 +75,9 @@ class FileListAdapter(
             field = value
             notifyItemRangeChanged(0, itemCount, PAYLOAD_STATE_CHANGED)
         }
+
+    /** Whether the files come from a collection instead of a single directory. */
+    var isCollection = false
 
     private val selectedFiles = fileItemSetOf()
 
@@ -153,6 +157,11 @@ class FileListAdapter(
         throw UnsupportedOperationException()
     }
 
+    /** Rebinds everything, for changes that affect how items look. */
+    fun invalidateItems() {
+        notifyItemRangeChanged(0, itemCount)
+    }
+
     fun replaceListAndIsSearching(list: List<FileItem>, isSearching: Boolean) {
         val clear = this.isSearching != isSearching
         this.isSearching = isSearching
@@ -180,29 +189,10 @@ class FileListAdapter(
         }
         return holder.apply {
             itemLayout.apply {
-                val context = context
-                val isMaterial3Theme = context.isMaterial3Theme
-                if (viewType == FileViewType.GRID && isMaterial3Theme) {
-                    foregroundCompat =
-                        context.getDrawableCompat(R.drawable.file_item_grid_foreground_material3)
-                }
-                background = if (viewType == FileViewType.GRID && isMaterial3Theme) {
-                    CheckableItemBackground.create(4f, 12f, context)
-                } else {
-                    CheckableItemBackground.create(0f, 0f, context)
-                }
+                background = CheckableItemBackground.create(0f, 0f, context)
             }
-            thumbnailOutlineView?.apply {
-                val context = context
-                if (context.isMaterial3Theme) {
-                    background = context.getDrawableCompat(
-                        R.drawable.file_item_grid_thumbnail_outline_material3
-                    )
-                }
-            }
-            popupMenu = PopupMenu(menuButton.context, menuButton)
-                .apply { inflate(R.menu.file_item) }
-            menuButton.setOnClickListener { popupMenu.show() }
+            menuButton?.let { popupMenu = PopupMenu(it.context, it).apply { inflate(R.menu.file_item) } }
+            menuButton?.setOnClickListener { popupMenu!!.show() }
         }
     }
 
@@ -215,13 +205,14 @@ class FileListAdapter(
         val isDirectory = file.attributes.isDirectory
         val isEnabled = isFileSelectable(file) || isDirectory
         holder.itemLayout.isEnabled = isEnabled
-        holder.menuButton.isEnabled = isEnabled
-        val menu = holder.popupMenu.menu
+        holder.menuButton?.isEnabled = isEnabled
         val path = file.path
         val hasPickOptions = pickOptions != null
         val isReadOnly = path.fileSystem.isReadOnly
-        menu.findItem(R.id.action_cut).isVisible = !hasPickOptions && !isReadOnly
-        menu.findItem(R.id.action_copy).isVisible = !hasPickOptions
+        holder.popupMenu?.menu?.let {
+            it.findItem(R.id.action_cut).isVisible = !hasPickOptions && !isReadOnly
+            it.findItem(R.id.action_copy).isVisible = !hasPickOptions
+        }
         val checked = file in selectedFiles
         holder.itemLayout.isChecked = checked
         holder.nameText.apply {
@@ -254,6 +245,7 @@ class FileListAdapter(
         }
         holder.iconLayout.setOnClickListener { selectFile(file) }
         val iconRes = file.mimeType.iconRes
+        holder.iconTile?.let { it.setIconTileColor(it.context.getIconTileColor(file.mimeType.icon)) }
         holder.iconImage.apply {
             isVisible = true
             setImageResource(iconRes)
@@ -317,25 +309,29 @@ class FileListAdapter(
             }
         }
         holder.nameText.text = file.name
-        holder.descriptionText?.text = if (isDirectory) {
-            null
-        } else {
-            val context = holder.descriptionText!!.context
-            val lastModificationTime = attributes.lastModifiedTime().toInstant()
-                .formatShort(context)
-            val size = attributes.fileSize.formatHumanReadable(context)
-            val descriptionSeparator = context.getString(R.string.file_item_description_separator)
-            listOf(lastModificationTime, size).joinToString(descriptionSeparator)
+        holder.dateText?.text = attributes.lastModifiedTime().toInstant().formatLong()
+        holder.descriptionText?.let {
+            it.tag = null
+            it.text = if (isDirectory) {
+                null
+            } else {
+                attributes.fileSize.formatHumanReadable(it.context)
+            }
+            if (isDirectory && Settings.SHOW_FOLDER_ITEM_COUNT.valueCompat) {
+                DirectoryItemCounter.bind(it, file)
+            }
         }
+        val popupMenu = holder.popupMenu ?: return
+        val menu = popupMenu.menu
         val isArchivePath = path.isArchivePath
         menu.findItem(R.id.action_copy)
             .setTitle(if (isArchivePath) R.string.file_item_action_extract else R.string.copy)
         menu.findItem(R.id.action_delete).isVisible = !isReadOnly
         menu.findItem(R.id.action_rename).isVisible = !isReadOnly
         menu.findItem(R.id.action_extract).isVisible = file.isArchiveFile
-        menu.findItem(R.id.action_archive).isVisible = !isArchivePath
+        menu.findItem(R.id.action_archive).isVisible = !isArchivePath && !isCollection
         menu.findItem(R.id.action_add_bookmark).isVisible = isDirectory
-        holder.popupMenu.setOnMenuItemClickListener {
+        popupMenu.setOnMenuItemClickListener {
             when (it.itemId) {
                 R.id.action_open_with -> {
                     listener.openFileWith(file)
@@ -429,7 +425,9 @@ class FileListAdapter(
         val badgeImage: ImageView,
         val nameText: TextView,
         val descriptionText: TextView?,
-        val menuButton: ImageButton
+        val iconTile: View?,
+        val dateText: TextView?,
+        val menuButton: ImageButton?
     ) : RecyclerView.ViewHolder(root) {
         constructor(binding: FileItemListBinding) : this(
             binding.root,
@@ -444,7 +442,9 @@ class FileListAdapter(
             binding.badgeImage,
             binding.nameText,
             binding.descriptionText,
-            binding.menuButton
+            binding.iconTile,
+            binding.dateText,
+            null
         )
 
         constructor(binding: FileItemGridBinding) : this(
@@ -460,10 +460,12 @@ class FileListAdapter(
             binding.badgeImage,
             binding.nameText,
             null,
+            null,
+            null,
             binding.menuButton
         )
 
-        lateinit var popupMenu: PopupMenu
+        var popupMenu: PopupMenu? = null
     }
 
     interface Listener {

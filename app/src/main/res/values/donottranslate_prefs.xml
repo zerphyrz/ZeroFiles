@@ -36,8 +36,6 @@
     <string name="pref_key_locale">key_locale</string>
     <string name="pref_key_theme_color">key_theme_color</string>
     <string name="pref_default_value_theme_color">0</string>
-    <string name="pref_key_material_design_3">key_material_design_3</string>
-    <bool name="pref_default_value_material_design_3">false</bool>
     <string name="pref_key_night_mode">key_night_mode</string>
     <string name="pref_default_value_night_mode">0</string>
     <string-array name="pref_entry_values_night_mode">
@@ -48,7 +46,7 @@
         <item>4</item>
     </string-array>
     <string name="pref_key_black_night_mode">key_black_night_mode</string>
-    <bool name="pref_default_value_black_night_mode">false</bool>
+    <bool name="pref_default_value_black_night_mode">true</bool>
     <string name="pref_key_file_list_animation">key_file_list_animation</string>
     <bool name="pref_default_value_file_list_animation">true</bool>
     <string name="pref_key_file_name_ellipsize">key_file_name_ellipsize</string>
@@ -59,7 +57,6 @@
         <item>2</item>
         <item>3</item>
     </string-array>
-    <string name="pref_key_standard_directory_settings">key_standard_directories</string>
     <string name="pref_key_bookmark_directories">key_bookmark_directories</string>
     <string name="pref_key_root_strategy">key_root_strategy</string>
     <string name="pref_default_value_root_strategy">1</string>
@@ -82,4 +79,32 @@
     <bool name="pref_visible_show_pdf_thumbnail_pre_28">true</bool>
     <string name="pref_key_read_remote_files_for_thumbnail">key_read_remote_files_for_thumbnail</string>
     <bool name="pref_default_value_read_remote_files_for_thumbnail">true</bool>
+
+    <string name="pref_key_primary_color">key_primary_color</string>
+    <string name="pref_default_value_primary_color">0</string>
+    <string name="pref_key_icon_color_scheme">key_icon_color_scheme</string>
+    <string name="pref_default_value_icon_color_scheme">0</string>
+    <string-array name="pref_entry_values_icon_color_scheme">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string name="pref_key_show_folder_item_count">key_show_folder_item_count</string>
+    <bool name="pref_default_value_show_folder_item_count">true</bool>
+    <string name="pref_key_navigation_collapsed_sections">key_navigation_collapsed_sections</string>
+    <string name="pref_key_hidden_paths">key_hidden_paths</string>
+    <string name="pref_key_use_trash">key_use_trash</string>
+    <bool name="pref_default_value_use_trash">true</bool>
+    <string name="pref_key_confirm_trash">key_confirm_trash</string>
+    <bool name="pref_default_value_confirm_trash">true</bool>
+    <string name="pref_key_trash_auto_delete">key_trash_auto_delete</string>
+    <string name="pref_default_value_trash_auto_delete">0</string>
+    <string-array name="pref_entry_values_trash_auto_delete">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="pref_key_show_root_storage">key_show_root_storage</string>
+    <string name="pref_key_show_free_space">key_show_free_space</string>
+    <bool name="pref_default_value_show_free_space">true</bool>
 </resources>

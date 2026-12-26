@@ -9,7 +9,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ImpliedQuantity">
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Fechar</string>
     <string name="copy">Copiar</string>
@@ -288,7 +287,6 @@
     <string name="file_create_file_title">Novo ficheiro</string>
     <string name="file_create_directory_title">Nova pasta</string>
 
-    <string name="file_list_title">Ficheiros</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Selecionar ficheiro</item>
         <item quantity="many">Selecionar ficheiros</item>
@@ -587,19 +585,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s livres de %2$s</string>
     <string name="navigation_add_storage">Adicionar armazenamento…</string>
-    <string name="navigation_standard_directory_alarms">Alarmes</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Documentos</string>
-    <string name="navigation_standard_directory_downloads">Transferências</string>
-    <string name="navigation_standard_directory_movies">Vídeos</string>
-    <string name="navigation_standard_directory_music">Música</string>
-    <string name="navigation_standard_directory_notifications">Notificações</string>
-    <string name="navigation_standard_directory_pictures">Imagens</string>
-    <string name="navigation_standard_directory_podcasts">Podcasts</string>
-    <string name="navigation_standard_directory_ringtones">Toques</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Pasta de marcadores</string>
     <string name="navigation_edit_bookmark_directory_name">Nome</string>
     <string name="navigation_edit_bookmark_directory_path">Caminho</string>
@@ -639,11 +624,7 @@
     <string name="ftp_server_home_directory_title">Pasta root</string>
     <string name="ftp_server_writable_title">Permitir escrita</string>
     <string name="settings_title">Definições</string>
-    <string name="settings_interface_title">Interface</string>
     <string name="settings_locale_title">Idioma</string>
-    <string name="settings_theme_color_title">Cor do tema</string>
-    <string name="settings_theme_color_summary">A cor que aparece com mais frequência na aplicação</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Modo noturno</string>
     <string-array name="settings_night_mode_entries">
         <item>Cor do sistema</item>
@@ -661,11 +642,7 @@
         <item>Elipse no final</item>
         <item>Marquee</item>
     </string-array>
-    <string name="settings_behavior_title">Comportamento</string>
     <string name="settings_default_directory_title">Pasta padrão</string>
-    <string name="settings_standard_directories_title">Pastas padrão</string>
-    <string name="settings_standard_directories_summary_empty">Não existem pastas padrão</string>
-    <string name="settings_bookmark_directory_screenshots">Capturas de ecrã</string>
     <string name="settings_bookmark_directories_title">Pastas de marcadores</string>
     <string name="settings_bookmark_directories_summary_empty">Não existem pastas de marcadores</string>
     <string name="settings_root_strategy_title">Modo de acesso root</string>
@@ -694,9 +671,11 @@
     <string name="about_version_title">Versão</string>
     <string name="about_github_title">Ver no GitHub</string>
     <string name="about_licenses_title">Licenças</string>
-    <string name="about_privacy_policy_title">Política de privacidade</string>
     <string name="about_author_title">Autor</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Seguir em GitHub</string>
-    <string name="about_author_twitter_title">Seguir em Twitter</string>
+    <string name="shortcut_downloads_title">Transferências</string>
+    <string name="bookmark_downloads">Transferências</string>
+    <string name="collection_documents">Documentos</string>
+    <string name="collection_music">Música</string>
 </resources>

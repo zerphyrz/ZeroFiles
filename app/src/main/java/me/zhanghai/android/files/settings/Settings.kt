@@ -8,22 +8,21 @@ package me.zhanghai.android.files.settings
 import android.os.Environment
 import android.text.TextUtils
 import java8.nio.file.Path
+import me.zhanghai.android.files.trash.TrashAutoDelete
+import me.zhanghai.android.files.ui.IconColorScheme
 import java8.nio.file.Paths
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.app.application
-import me.zhanghai.android.files.compat.EnvironmentCompat2
 import me.zhanghai.android.files.filelist.FileSortOptions
 import me.zhanghai.android.files.filelist.FileViewType
 import me.zhanghai.android.files.filelist.OpenApkDefaultAction
 import me.zhanghai.android.files.navigation.BookmarkDirectory
-import me.zhanghai.android.files.navigation.StandardDirectorySettings
 import me.zhanghai.android.files.provider.root.RootStrategy
 import me.zhanghai.android.files.storage.FileSystemRoot
 import me.zhanghai.android.files.storage.PrimaryStorageVolume
 import me.zhanghai.android.files.storage.Storage
 import me.zhanghai.android.files.theme.custom.ThemeColor
 import me.zhanghai.android.files.theme.night.NightMode
-import java.io.File
 
 object Settings {
     val STORAGES: SettingLiveData<List<Storage>> =
@@ -105,11 +104,6 @@ object Settings {
             ThemeColor::class.java
         )
 
-    val MATERIAL_DESIGN_3: SettingLiveData<Boolean> =
-        BooleanSettingLiveData(
-            R.string.pref_key_material_design_3, R.bool.pref_default_value_material_design_3
-        )
-
     val NIGHT_MODE: SettingLiveData<NightMode> =
         EnumSettingLiveData(
             R.string.pref_key_night_mode, R.string.pref_default_value_night_mode,
@@ -132,20 +126,14 @@ object Settings {
             TextUtils.TruncateAt::class.java
         )
 
-    val STANDARD_DIRECTORY_SETTINGS: SettingLiveData<List<StandardDirectorySettings>> =
-        ParcelValueSettingLiveData(R.string.pref_key_standard_directory_settings, emptyList())
-
     val BOOKMARK_DIRECTORIES: SettingLiveData<List<BookmarkDirectory>> =
         ParcelValueSettingLiveData(
             R.string.pref_key_bookmark_directories, listOf(
                 BookmarkDirectory(
-                    application.getString(R.string.settings_bookmark_directory_screenshots),
-                    Paths.get(
-                        File(
-                            @Suppress("DEPRECATION")
-                            Environment.getExternalStoragePublicDirectory(
-                                Environment.DIRECTORY_PICTURES
-                            ), EnvironmentCompat2.DIRECTORY_SCREENSHOTS
+                    application.getString(R.string.bookmark_downloads), Paths.get(
+                        @Suppress("DEPRECATION")
+                        Environment.getExternalStoragePublicDirectory(
+                            Environment.DIRECTORY_DOWNLOADS
                         ).absolutePath
                     )
                 )
@@ -180,5 +168,52 @@ object Settings {
         BooleanSettingLiveData(
             R.string.pref_key_read_remote_files_for_thumbnail,
             R.bool.pref_default_value_read_remote_files_for_thumbnail
+        )
+
+    val PRIMARY_COLOR: SettingLiveData<ThemeColor> =
+        EnumSettingLiveData(
+            R.string.pref_key_primary_color, R.string.pref_default_value_primary_color,
+            ThemeColor::class.java
+        )
+
+    val ICON_COLOR_SCHEME: SettingLiveData<IconColorScheme> =
+        EnumSettingLiveData(
+            R.string.pref_key_icon_color_scheme, R.string.pref_default_value_icon_color_scheme,
+            IconColorScheme::class.java
+        )
+
+    val SHOW_FOLDER_ITEM_COUNT: SettingLiveData<Boolean> =
+        BooleanSettingLiveData(
+            R.string.pref_key_show_folder_item_count,
+            R.bool.pref_default_value_show_folder_item_count
+        )
+
+    val NAVIGATION_COLLAPSED_SECTIONS: SettingLiveData<List<String>> =
+        ParcelValueSettingLiveData(
+            R.string.pref_key_navigation_collapsed_sections, emptyList()
+        )
+
+    val HIDDEN_PATHS: SettingLiveData<List<String>> =
+        ParcelValueSettingLiveData(R.string.pref_key_hidden_paths, emptyList())
+
+    val USE_TRASH: SettingLiveData<Boolean> =
+        BooleanSettingLiveData(
+            R.string.pref_key_use_trash, R.bool.pref_default_value_use_trash
+        )
+
+    val CONFIRM_TRASH: SettingLiveData<Boolean> =
+        BooleanSettingLiveData(
+            R.string.pref_key_confirm_trash, R.bool.pref_default_value_confirm_trash
+        )
+
+    val TRASH_AUTO_DELETE: SettingLiveData<TrashAutoDelete> =
+        EnumSettingLiveData(
+            R.string.pref_key_trash_auto_delete, R.string.pref_default_value_trash_auto_delete,
+            TrashAutoDelete::class.java
+        )
+
+    val SHOW_FREE_SPACE: SettingLiveData<Boolean> =
+        BooleanSettingLiveData(
+            R.string.pref_key_show_free_space, R.bool.pref_default_value_show_free_space
         )
 }

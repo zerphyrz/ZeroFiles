@@ -9,7 +9,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ImpliedQuantity">
 
-    <string name="app_name">Material-skrár</string>
 
     <string name="close">Loka</string>
     <string name="copy">Afrita</string>
@@ -264,7 +263,6 @@
     <string name="file_create_file_title">Ný skrá</string>
     <string name="file_create_directory_title">Ný mappa</string>
 
-    <string name="file_list_title">Skrár</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Veldu skrá</item>
         <item quantity="other">Veldu skrár</item>
@@ -564,19 +562,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s laust af %2$s</string>
     <string name="navigation_add_storage">Bæta við geymslurými…</string>
-    <string name="navigation_standard_directory_alarms">Áminningar</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Skjöl</string>
-    <string name="navigation_standard_directory_downloads">Sótt gögn</string>
-    <string name="navigation_standard_directory_movies">Kvikmyndir</string>
-    <string name="navigation_standard_directory_music">Tónlist</string>
-    <string name="navigation_standard_directory_notifications">Tilkynningar</string>
-    <string name="navigation_standard_directory_pictures">Myndir</string>
-    <string name="navigation_standard_directory_podcasts">Hlaðvörp</string>
-    <string name="navigation_standard_directory_ringtones">Hringitónar</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Bókamerkjamappa</string>
     <string name="navigation_edit_bookmark_directory_name">Nafn</string>
     <string name="navigation_edit_bookmark_directory_path">Slóð</string>
@@ -616,11 +601,7 @@
     <string name="ftp_server_home_directory_title">Rótarmappa</string>
     <string name="ftp_server_writable_title">Leyfa skrifun</string>
     <string name="settings_title">Stillingar</string>
-    <string name="settings_interface_title">Viðmót</string>
     <string name="settings_locale_title">Tungumál</string>
-    <string name="settings_theme_color_title">Litur þema</string>
-    <string name="settings_theme_color_summary">Litur sem birtist oftast í forritinu</string>
-    <string name="settings_material_design_3_title">Material-hönnun 3</string>
     <string name="settings_night_mode_title">Næturhamur</string>
     <string-array name="settings_night_mode_entries">
         <item>Fylgja kerfi</item>
@@ -638,11 +619,7 @@
         <item>Setja úrfellingarpunkta í enda</item>
         <item>Valumgjörð</item>
     </string-array>
-    <string name="settings_behavior_title">Hegðun</string>
     <string name="settings_default_directory_title">Sjálfgefin mappa</string>
-    <string name="settings_standard_directories_title">Staðlaðar möppur</string>
-    <string name="settings_standard_directories_summary_empty">Engar staðlaðar möppur virkjaðar</string>
-    <string name="settings_bookmark_directory_screenshots">Skjámyndir</string>
     <string name="settings_bookmark_directories_title">Bókamerkjamöppur</string>
     <string name="settings_bookmark_directories_summary_empty">Engar bókamerkjamöppur</string>
     <string name="settings_root_strategy_title">Hamur kerfisstjóraaðgangs</string>
@@ -670,9 +647,11 @@
     <string name="about_version_title">Útgáfa</string>
     <string name="about_github_title">Skoða á GitHub</string>
     <string name="about_licenses_title">Notkunarleyfi</string>
-    <string name="about_privacy_policy_title">Persónuverndarstefna</string>
     <string name="about_author_title">Höfundur</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Fylgjast með á GitHub</string>
-    <string name="about_author_twitter_title">Fylgjast með á Twitter</string>
+    <string name="shortcut_downloads_title">Sótt gögn</string>
+    <string name="bookmark_downloads">Sótt gögn</string>
+    <string name="collection_documents">Skjöl</string>
+    <string name="collection_music">Tónlist</string>
 </resources>

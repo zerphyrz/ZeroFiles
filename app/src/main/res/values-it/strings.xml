@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Chiudi</string>
     <string name="copy">Copia</string>
@@ -286,7 +285,6 @@
     <string name="file_create_file_title">Nuovo file</string>
     <string name="file_create_directory_title">Nuova cartella</string>
 
-    <string name="file_list_title">File</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Seleziona un file</item>
         <item quantity="many">Seleziona i file</item>
@@ -592,19 +590,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s liberi su %2$s</string>
     <string name="navigation_add_storage">Aggiungi archiviazione…</string>
-    <string name="navigation_standard_directory_alarms">Avvisi</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Documenti</string>
-    <string name="navigation_standard_directory_downloads">Scaricati</string>
-    <string name="navigation_standard_directory_movies">Video</string>
-    <string name="navigation_standard_directory_music">Musica</string>
-    <string name="navigation_standard_directory_notifications">Notifiche</string>
-    <string name="navigation_standard_directory_pictures">Immagini</string>
-    <string name="navigation_standard_directory_podcasts">Podcast</string>
-    <string name="navigation_standard_directory_ringtones">Suonerie</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Cartella segnalibri</string>
     <string name="navigation_edit_bookmark_directory_name">Nome</string>
     <string name="navigation_edit_bookmark_directory_path">Percorso</string>
@@ -644,11 +629,7 @@
     <string name="ftp_server_home_directory_title">Cartella root</string>
     <string name="ftp_server_writable_title">Consenti scrittura</string>
     <string name="settings_title">Impostazioni</string>
-    <string name="settings_interface_title">Interfaccia</string>
     <string name="settings_locale_title">Lingua</string>
-    <string name="settings_theme_color_title">Colore tema</string>
-    <string name="settings_theme_color_summary">Colore che appare più spesso nell\'app</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Modalità notte</string>
     <string-array name="settings_night_mode_entries">
         <item>Segui il sistema</item>
@@ -666,11 +647,7 @@
         <item>Puntini alla fine</item>
         <item>Scorrimento</item>
     </string-array>
-    <string name="settings_behavior_title">Comportamento</string>
     <string name="settings_default_directory_title">Cartella predefinita</string>
-    <string name="settings_standard_directories_title">Cartelle standard</string>
-    <string name="settings_standard_directories_summary_empty">Nessuna cartella standard attivata</string>
-    <string name="settings_bookmark_directory_screenshots">Screenshot</string>
     <string name="settings_bookmark_directories_title">Cartelle segnalibri</string>
     <string name="settings_bookmark_directories_summary_empty">Nessuna cartella per segnalibri</string>
     <string name="settings_root_strategy_title">Modalità di accesso root</string>
@@ -699,9 +676,11 @@
     <string name="about_version_title">Versione</string>
     <string name="about_github_title">Vedi su GitHub</string>
     <string name="about_licenses_title">Licenze</string>
-    <string name="about_privacy_policy_title">Informativa sulla privacy</string>
     <string name="about_author_title">Autore</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Segui su GitHub</string>
-    <string name="about_author_twitter_title">Segui su Twitter</string>
+    <string name="shortcut_downloads_title">Scaricati</string>
+    <string name="bookmark_downloads">Scaricati</string>
+    <string name="collection_documents">Documenti</string>
+    <string name="collection_music">Musica</string>
 </resources>

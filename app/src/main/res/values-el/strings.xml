@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Αρχεία Υλικού</string>
 
     <string name="close">Κλείσιμο</string>
     <string name="copy">Αντιγραφή</string>
@@ -262,7 +261,6 @@
     <string name="file_create_file_title">Νέο αρχείο</string>
     <string name="file_create_directory_title">Νέος φάκελος</string>
 
-    <string name="file_list_title">Αρχεία</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Επιλέξτε ένα αρχείο</item>
         <item quantity="other">Επιλέξτε αρχεία</item>
@@ -562,19 +560,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s ελεύθερα από %2$s</string>
     <string name="navigation_add_storage">Προσθήκη χώρου αποθήκευσης…</string>
-    <string name="navigation_standard_directory_alarms">Ξυπνητήρια</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Έγγραφα</string>
-    <string name="navigation_standard_directory_downloads">Λήψεις</string>
-    <string name="navigation_standard_directory_movies">Ταινίες</string>
-    <string name="navigation_standard_directory_music">Μουσική</string>
-    <string name="navigation_standard_directory_notifications">Ειδοποιήσεις</string>
-    <string name="navigation_standard_directory_pictures">Εικόνες</string>
-    <string name="navigation_standard_directory_podcasts">Podcast</string>
-    <string name="navigation_standard_directory_ringtones">Ήχοι κλήσεων</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Φάκελος σελιδοδείκτης</string>
     <string name="navigation_edit_bookmark_directory_name">Όνομα</string>
     <string name="navigation_edit_bookmark_directory_path">Διαδρομή</string>
@@ -614,11 +599,7 @@
     <string name="ftp_server_home_directory_title">Φάκελος ρίζας</string>
     <string name="ftp_server_writable_title">Αποδοχή εγγραφής</string>
     <string name="settings_title">Ρυθμίσεις</string>
-    <string name="settings_interface_title">Διεπαφή</string>
     <string name="settings_locale_title">Γλώσσα</string>
-    <string name="settings_theme_color_title">Χρώμα θέματος</string>
-    <string name="settings_theme_color_summary">Χρώμα που εμφανίζεται συχνότερα στην εφαρμογή</string>
-    <string name="settings_material_design_3_title">Σχεδίαση Υλικού 3</string>
     <string name="settings_night_mode_title">Νυχτερινή λειτουργία</string>
     <string-array name="settings_night_mode_entries">
         <item>Ακολουθεί το σύστημα</item>
@@ -636,11 +617,7 @@
         <item>Ελλειψομετρία στο τέλος</item>
         <item>Μαρκίζα</item>
     </string-array>
-    <string name="settings_behavior_title">Συμπεριφορά</string>
     <string name="settings_default_directory_title">Προεπιλεγμένος φάκελος</string>
-    <string name="settings_standard_directories_title">Τυπικοί φάκελοι</string>
-    <string name="settings_standard_directories_summary_empty">Χωρίς ενεργούς τυπικούς φακέλους</string>
-    <string name="settings_bookmark_directory_screenshots">Στιγμιότυπα οθόνης</string>
     <string name="settings_bookmark_directories_title">Φάκελοι σελιδοδείκτες</string>
     <string name="settings_bookmark_directories_summary_empty">Χωρίς φακέλους σελιδοδείκτες</string>
     <string name="settings_root_strategy_title">Λειτουργία πρόσβασης ρίζας</string>
@@ -668,9 +645,11 @@
     <string name="about_version_title">Έκδοση</string>
     <string name="about_github_title">Προβολή στο GitHub</string>
     <string name="about_licenses_title">Άδειες</string>
-    <string name="about_privacy_policy_title">Πολιτική απορρήτου</string>
     <string name="about_author_title">Συντάκτης</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Ακολουθήστε στο GitHub</string>
-    <string name="about_author_twitter_title">Ακολουθήστε στο Twitter</string>
+    <string name="shortcut_downloads_title">Λήψεις</string>
+    <string name="bookmark_downloads">Λήψεις</string>
+    <string name="collection_documents">Έγγραφα</string>
+    <string name="collection_music">Μουσική</string>
 </resources>

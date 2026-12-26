@@ -8,6 +8,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
+        android:id="@+id/action_add_storage"
+        android:icon="@drawable/sd_card_icon_white_24dp"
+        android:title="@string/storage_add_storage_title" />
+
+    <item
         android:id="@+id/action_create_directory"
         android:icon="@drawable/directory_icon_white_24dp"
         android:title="@string/file_list_action_create_directory" />

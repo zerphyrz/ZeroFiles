@@ -9,7 +9,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ImpliedQuantity,MissingQuantity">
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Fermer</string>
     <string name="copy">Copier</string>
@@ -288,7 +287,6 @@
     <string name="file_create_file_title">Nouveau fichier</string>
     <string name="file_create_directory_title">Nouveau dossier</string>
 
-    <string name="file_list_title">Fichiers</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Selection un fichier</item>
         <item quantity="many">Sélectionner les fichiers</item>
@@ -594,19 +592,6 @@
 
     <string name="navigation_storage_subtitle_format">%1$s de libre sur %2$s</string>
     <string name="navigation_add_storage">Ajouter un support de stockage…</string>
-    <string name="navigation_standard_directory_alarms">Alarmes</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Documents</string>
-    <string name="navigation_standard_directory_downloads">Téléchargements</string>
-    <string name="navigation_standard_directory_movies">Vidéos</string>
-    <string name="navigation_standard_directory_music">Musique</string>
-    <string name="navigation_standard_directory_notifications">Notifications</string>
-    <string name="navigation_standard_directory_pictures">Images</string>
-    <string name="navigation_standard_directory_podcasts">Podcasts</string>
-    <string name="navigation_standard_directory_ringtones">Sonneries</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Dossier de marque-pages</string>
     <string name="navigation_edit_bookmark_directory_name">Nom</string>
     <string name="navigation_edit_bookmark_directory_path">Chemin</string>
@@ -646,11 +631,7 @@
     <string name="ftp_server_home_directory_title">Dossier root</string>
     <string name="ftp_server_writable_title">Autoriser l\'écriture</string>
     <string name="settings_title">Réglages</string>
-    <string name="settings_interface_title">Interface</string>
     <string name="settings_locale_title">Langage </string>
-    <string name="settings_theme_color_title">Couleur du thème</string>
-    <string name="settings_theme_color_summary">Couleur qui apparaît le plus souvent dans l’application</string>
-    <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Mode nuit</string>
     <string-array name="settings_night_mode_entries">
         <item>Suivre le système</item>
@@ -668,11 +649,7 @@
         <item>Tronquer la fin</item>
         <item>Entier</item>
     </string-array>
-    <string name="settings_behavior_title">Comportement</string>
     <string name="settings_default_directory_title">Dossier par défaut</string>
-    <string name="settings_standard_directories_title">Dossiers standard</string>
-    <string name="settings_standard_directories_summary_empty">Aucuns dossiers standard activés</string>
-    <string name="settings_bookmark_directory_screenshots">Captures d\'écran</string>
     <string name="settings_bookmark_directories_title">Dossiers de marque-pages</string>
     <string name="settings_bookmark_directories_summary_empty">Pas de dossiers de marque-pages</string>
     <string name="settings_root_strategy_title">Mode d\'accès root</string>
@@ -701,9 +678,11 @@
     <string name="about_version_title">Version</string>
     <string name="about_github_title">Voir sur GitHub</string>
     <string name="about_licenses_title">Licences</string>
-    <string name="about_privacy_policy_title">Politique de confidentialité</string>
     <string name="about_author_title">Auteur</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Suivre sur GitHub</string>
-    <string name="about_author_twitter_title">Suivre sur Twitter</string>
+    <string name="shortcut_downloads_title">Téléchargements</string>
+    <string name="bookmark_downloads">Téléchargements</string>
+    <string name="collection_documents">Documents</string>
+    <string name="collection_music">Musique</string>
 </resources>

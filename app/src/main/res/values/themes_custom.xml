@@ -47,15 +47,6 @@
     <style name="Theme.MaterialFiles.Immersive.material_deep_purple">
         <item name="colorPrimary">@color/material_deep_purple_300</item>
     </style>
-    <style name="Theme.MaterialFiles.material_indigo">
-        <item name="colorPrimary">@color/material_indigo</item>
-    </style>
-    <style name="Theme.MaterialFiles.Translucent.material_indigo">
-        <item name="colorPrimary">@color/material_indigo</item>
-    </style>
-    <style name="Theme.MaterialFiles.Immersive.material_indigo">
-        <item name="colorPrimary">@color/material_indigo_300</item>
-    </style>
     <style name="Theme.MaterialFiles.material_blue">
         <item name="colorPrimary">@color/material_blue</item>
     </style>
@@ -198,9 +189,6 @@
     <style name="Theme.MaterialFiles.material_deep_purple.Black" />
     <style name="Theme.MaterialFiles.Translucent.material_deep_purple.Black" />
     <style name="Theme.MaterialFiles.Immersive.material_deep_purple.Black" />
-    <style name="Theme.MaterialFiles.material_indigo.Black" />
-    <style name="Theme.MaterialFiles.Translucent.material_indigo.Black" />
-    <style name="Theme.MaterialFiles.Immersive.material_indigo.Black" />
     <style name="Theme.MaterialFiles.material_blue.Black" />
     <style name="Theme.MaterialFiles.Translucent.material_blue.Black" />
     <style name="Theme.MaterialFiles.Immersive.material_blue.Black" />

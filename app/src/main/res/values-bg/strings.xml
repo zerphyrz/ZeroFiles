@@ -7,7 +7,6 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
 
     <string name="close">Затваряне</string>
     <string name="copy">Копиране</string>
@@ -262,7 +261,6 @@
     <string name="file_create_file_title">Нов файл</string>
     <string name="file_create_directory_title">Нова папка</string>
 
-    <string name="file_list_title">Файлове</string>
     <plurals name="file_list_title_open_file">
         <item quantity="one">Избиране на файл</item>
         <item quantity="other">Избиране на файлове</item>
@@ -562,19 +560,6 @@
 
     <string name="navigation_storage_subtitle_format">Свободни са %1$s от %2$s</string>
     <string name="navigation_add_storage">Добавяне на хранилище…</string>
-    <string name="navigation_standard_directory_alarms">Будилници</string>
-    <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Документи</string>
-    <string name="navigation_standard_directory_downloads">Изтегляния</string>
-    <string name="navigation_standard_directory_movies">Филми</string>
-    <string name="navigation_standard_directory_music">Музика</string>
-    <string name="navigation_standard_directory_notifications">Известия</string>
-    <string name="navigation_standard_directory_pictures">Картини</string>
-    <string name="navigation_standard_directory_podcasts">Podcasts</string>
-    <string name="navigation_standard_directory_ringtones">Тонове за звънене</string>
-    <string name="navigation_standard_directory_qq">QQ</string>
-    <string name="navigation_standard_directory_tim">TIM</string>
-    <string name="navigation_standard_directory_wechat">WeChat</string>
     <string name="navigation_edit_bookmark_directory_title">Отмятане на папка</string>
     <string name="navigation_edit_bookmark_directory_name">Име</string>
     <string name="navigation_edit_bookmark_directory_path">Път</string>
@@ -614,11 +599,7 @@
     <string name="ftp_server_home_directory_title">Коренова папка</string>
     <string name="ftp_server_writable_title">Разрешаване на писане</string>
     <string name="settings_title">Настройки</string>
-    <string name="settings_interface_title">Интерфейс</string>
     <string name="settings_locale_title">Език</string>
-    <string name="settings_theme_color_title">Цвят на темата</string>
-    <string name="settings_theme_color_summary">Цвят, който се ползва най-често в приложението</string>
-    <string name="settings_material_design_3_title">Материален дизайн 3</string>
     <string name="settings_night_mode_title">Нощен режим</string>
     <string-array name="settings_night_mode_entries">
         <item>Спрямо системата</item>
@@ -636,11 +617,7 @@
         <item>Многоточие в края</item>
         <item>Плъзгане</item>
     </string-array>
-    <string name="settings_behavior_title">Поведение</string>
     <string name="settings_default_directory_title">Папка по подразбиране</string>
-    <string name="settings_standard_directories_title">Стандартни папки</string>
-    <string name="settings_standard_directories_summary_empty">Няма стандартни папки</string>
-    <string name="settings_bookmark_directory_screenshots">Екранни снимки</string>
     <string name="settings_bookmark_directories_title">Отметнати папки</string>
     <string name="settings_bookmark_directories_summary_empty">Няма отметнати папки</string>
     <string name="settings_root_strategy_title">Достъп от суперпотребителя</string>
@@ -668,9 +645,11 @@
     <string name="about_version_title">Версия</string>
     <string name="about_github_title">Преглед в GitHub</string>
     <string name="about_licenses_title">Лицензи</string>
-    <string name="about_privacy_policy_title">Политика за поверителност</string>
     <string name="about_author_title">Автор</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Следване в GitHub</string>
-    <string name="about_author_twitter_title">Следване в Twitter</string>
+    <string name="shortcut_downloads_title">Изтегляния</string>
+    <string name="bookmark_downloads">Изтегляния</string>
+    <string name="collection_documents">Документи</string>
+    <string name="collection_music">Музика</string>
 </resources>

@@ -83,7 +83,9 @@ import me.zhanghai.android.files.provider.archive.createArchiveRootPath
 import me.zhanghai.android.files.provider.archive.isArchivePath
 import me.zhanghai.android.files.provider.linux.isLinuxPath
 import me.zhanghai.android.files.settings.Settings
+import me.zhanghai.android.files.storage.AddStorageDialogActivity
 import me.zhanghai.android.files.terminal.Terminal
+import me.zhanghai.android.files.trash.Trash
 import me.zhanghai.android.files.ui.AppBarLayoutExpandHackListener
 import me.zhanghai.android.files.ui.CoordinatorAppBarLayout
 import me.zhanghai.android.files.ui.DrawerLayoutOnBackPressedCallback
@@ -253,6 +255,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             when (it.id) {
                 R.id.action_create_file -> showCreateFileDialog()
                 R.id.action_create_directory -> showCreateDirectoryDialog()
+                R.id.action_add_storage ->
+                    startActivitySafe(AddStorageDialogActivity::class.createIntent())
             }
             // Returning false causes the speed dial to close without animation.
             //return false
@@ -264,12 +268,16 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         addOnBackPressedCallback(
             object : OnBackPressedCallback(false) {
                 override fun handleOnBackPressed() {
+                    collapseSearchView()
                     viewModel.navigateUp()
                 }
             }
                 .also { callback ->
                     viewModel.breadcrumbLiveData.observe(viewLifecycleOwner) {
                         callback.isEnabled = viewModel.canNavigateUpBreadcrumb
+                    }
+                    viewModel.collectionLiveData.observe(viewLifecycleOwner) {
+                        callback.isEnabled = it != null || viewModel.canNavigateUpBreadcrumb
                     }
                 }
         )
@@ -347,6 +355,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         viewModel.breadcrumbLiveData.observe(viewLifecycleOwner) {
             binding.breadcrumbLayout.setData(it)
         }
+        viewModel.collectionLiveData.observe(viewLifecycleOwner) { onCollectionChanged(it) }
         viewModel.viewTypeLiveData.observe(viewLifecycleOwner) { onViewTypeChanged(it) }
         // Live data only calls observeForever() on its sources when it is active, so we have to
         // make view type live data active first (so that it can load its initial value) before we
@@ -367,6 +376,16 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         viewModel.fileListLiveData.observe(viewLifecycleOwner) { onFileListChanged(it) }
         Settings.FILE_LIST_SHOW_HIDDEN_FILES.observe(viewLifecycleOwner) {
             onShowHiddenFilesChanged(it)
+        }
+        Settings.HIDDEN_PATHS.observe(viewLifecycleOwner) { onHiddenPathsChanged(it) }
+        Settings.PRIMARY_COLOR.observe(viewLifecycleOwner) { adapter.invalidateItems() }
+        Settings.ICON_COLOR_SCHEME.observe(viewLifecycleOwner) { adapter.invalidateItems() }
+        Settings.SHOW_FOLDER_ITEM_COUNT.observe(viewLifecycleOwner) { adapter.invalidateItems() }
+        FileJobService.finishedJobLiveData.observe(viewLifecycleOwner) {
+            // The media store may take a while to notice, or never do so.
+            if (viewModel.collection != null) {
+                viewModel.reload()
+            }
         }
     }
 
@@ -441,6 +460,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         updateViewSortMenuItems()
         updateSelectAllMenuItem()
         updateShowHiddenFilesMenuItem()
+        updateCurrentPathMenuItems()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -582,6 +602,33 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         updateBottomToolbar()
     }
 
+    private fun onCollectionChanged(collection: FileCollection?) {
+        adapter.isCollection = collection != null
+        binding.breadcrumbLayout.isVisible = collection == null
+        binding.speedDialView.isVisible = collection == null
+        binding.emptyView.setText(
+            if (collection == FileCollection.HIDDEN) {
+                R.string.collection_hidden_empty
+            } else {
+                R.string.file_list_empty
+            }
+        )
+        updateTitle()
+        updateCurrentPathMenuItems()
+        updateOverlayToolbar()
+        updateBottomToolbar()
+    }
+
+    private fun updateCurrentPathMenuItems() {
+        if (!this::menuBinding.isInitialized) {
+            return
+        }
+        val isVisible = viewModel.collection == null
+        for (id in CURRENT_PATH_MENU_ITEM_IDS) {
+            menuBinding.menu.findItem(id).isVisible = isVisible
+        }
+    }
+
     private fun onSearchViewExpandedChanged(expanded: Boolean) {
         updateViewSortMenuItems()
     }
@@ -615,7 +662,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             // This resets animation as well.
             adapter.clear()
         }
-        if (stateful is Success) {
+        if (stateful is Success && viewModel.collection == null) {
             viewModel.pendingState?.let { layoutManager.onRestoreInstanceState(it) }
         }
     }
@@ -734,9 +781,24 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private fun updateAdapterFileList() {
         var files = viewModel.fileListStateful.value ?: return
         if (!Settings.FILE_LIST_SHOW_HIDDEN_FILES.valueCompat) {
-            files = files.filterNot { it.isHidden }
+            val isHiddenCollection = viewModel.collection == FileCollection.HIDDEN
+            files = files.filterNot {
+                !isHiddenCollection && (it.isHidden || it.path in HiddenPaths)
+            }
         }
-        adapter.replaceListAndIsSearching(files, viewModel.searchState.isSearching)
+        // Recent files are already sorted, just like search results.
+        adapter.replaceListAndIsSearching(
+            files, viewModel.searchState.isSearching ||
+                viewModel.collection == FileCollection.RECENT
+        )
+    }
+
+    private fun onHiddenPathsChanged(hiddenPaths: List<String>) {
+        if (viewModel.collection == FileCollection.HIDDEN) {
+            viewModel.reload()
+        } else {
+            updateAdapterFileList()
+        }
     }
 
     private fun updateShowHiddenFilesMenuItem() {
@@ -780,8 +842,12 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         startActivitySafe(intent)
     }
 
-    private fun onPickOptionsChanged(pickOptions: PickOptions?) {
-        val title = if (pickOptions == null) {
+    private fun updateTitle() {
+        val pickOptions = viewModel.pickOptions
+        val collection = viewModel.collection
+        val title = if (collection != null) {
+            getString(collection.titleRes)
+        } else if (pickOptions == null) {
             getString(R.string.file_list_title)
         } else {
             val count = if (pickOptions.allowMultiple) Int.MAX_VALUE else 1
@@ -794,6 +860,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
         }
         requireActivity().title = title
+    }
+
+    private fun onPickOptionsChanged(pickOptions: PickOptions?) {
+        updateTitle()
         updateSelectAllMenuItem()
         updateOverlayToolbar()
         updateBottomToolbar()
@@ -893,7 +963,19 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             val areAllFilesArchiveFiles = files.all { it.isArchiveFile }
             menu.findItem(R.id.action_extract).isVisible = areAllFilesArchiveFiles
             val isCurrentPathReadOnly = viewModel.currentPath.fileSystem.isReadOnly
-            menu.findItem(R.id.action_archive).isVisible = !isCurrentPathReadOnly
+            menu.findItem(R.id.action_archive).isVisible =
+                !isCurrentPathReadOnly && viewModel.collection == null
+            val file = files.singleOrNull()
+            menu.findItem(R.id.action_open_with).isVisible = file != null
+            menu.findItem(R.id.action_rename).isVisible = file != null && !isAnyFileReadOnly
+            menu.findItem(R.id.action_copy_path).isVisible = file != null
+            menu.findItem(R.id.action_add_bookmark).isVisible =
+                file != null && file.attributes.isDirectory
+            menu.findItem(R.id.action_create_shortcut).isVisible = file != null
+            menu.findItem(R.id.action_properties).isVisible = file != null
+            menu.findItem(R.id.action_hide).isVisible =
+                files.all { HiddenPaths.canHide(it.path) && it.path !in HiddenPaths }
+            menu.findItem(R.id.action_unhide).isVisible = files.all { it.path in HiddenPaths }
         }
         if (!overlayActionMode.isActive) {
             binding.appBarLayout.setExpanded(true)
@@ -947,12 +1029,58 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 shareFiles(viewModel.selectedFiles)
                 true
             }
+            R.id.action_open_with -> {
+                withSelectedFile { openFileWith(it) }
+                true
+            }
+            R.id.action_rename -> {
+                // The selection is cleared once the file is actually renamed.
+                viewModel.selectedFiles.singleOrNull()?.let { showRenameFileDialog(it) }
+                true
+            }
+            R.id.action_copy_path -> {
+                withSelectedFile { copyPath(it) }
+                true
+            }
+            R.id.action_add_bookmark -> {
+                withSelectedFile { addBookmark(it) }
+                true
+            }
+            R.id.action_create_shortcut -> {
+                withSelectedFile { createShortcut(it) }
+                true
+            }
+            R.id.action_properties -> {
+                withSelectedFile { showPropertiesDialog(it) }
+                true
+            }
+            R.id.action_hide -> {
+                val paths = viewModel.selectedFiles.map { it.path }
+                viewModel.clearSelectedFiles()
+                HiddenPaths.hide(paths)
+                showToast(
+                    getQuantityString(R.plurals.file_list_hidden_format, paths.size, paths.size)
+                )
+                true
+            }
+            R.id.action_unhide -> {
+                val paths = viewModel.selectedFiles.map { it.path }
+                viewModel.clearSelectedFiles()
+                HiddenPaths.unhide(paths)
+                true
+            }
             R.id.action_select_all -> {
                 selectAllFiles()
                 true
             }
             else -> false
         }
+
+    private fun withSelectedFile(action: (FileItem) -> Unit) {
+        val file = viewModel.selectedFiles.singleOrNull() ?: return
+        viewModel.clearSelectedFiles()
+        action(file)
+    }
 
     private fun onOverlayActionModeFinished() {
         viewModel.clearSelectedFiles()
@@ -984,7 +1112,17 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun confirmDeleteFiles(files: FileItemSet) {
-        ConfirmDeleteFilesDialogFragment.show(files, this)
+        val canTrash = Settings.USE_TRASH.valueCompat && files.all { Trash.canTrash(it.path) }
+        if (canTrash && !Settings.CONFIRM_TRASH.valueCompat) {
+            trashFiles(files)
+        } else {
+            ConfirmDeleteFilesDialogFragment.show(files, canTrash, this)
+        }
+    }
+
+    override fun trashFiles(files: FileItemSet) {
+        FileJobService.trash(makePathListForJob(files), requireContext())
+        viewModel.selectFiles(files, false)
     }
 
     override fun deleteFiles(files: FileItemSet) {
@@ -1098,7 +1236,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 .setTitle(
                     if (areAllFilesArchivePaths) R.string.file_list_paste_action_extract_here else R.string.paste
                 )
-                .isEnabled = !isCurrentPathReadOnly
+                .isEnabled = !isCurrentPathReadOnly && viewModel.collection == null
         }
         if (!bottomActionMode.isActive) {
             bottomActionMode.start(object : ToolbarActionMode.Callback {
@@ -1328,7 +1466,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         RenameFileDialogFragment.show(file, this)
     }
 
-    override fun hasFileWithName(name: String): Boolean = getFileWithName(name) != null
+    // Files in a collection may come from different directories and have the same name.
+    override fun hasFileWithName(name: String): Boolean =
+        viewModel.collection == null && getFileWithName(name) != null
 
     private fun getFileWithName(name: String): FileItem? {
         val fileListData = viewModel.fileListStateful
@@ -1444,6 +1584,26 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     override val currentPath: Path
         get() = viewModel.currentPath
+
+    override val currentCollection: FileCollection?
+        get() = viewModel.collection
+
+    override fun showCollection(collection: FileCollection) {
+        val pickOptions = viewModel.pickOptions
+        if (pickOptions != null && pickOptions.mode != PickOptions.Mode.OPEN_FILE) {
+            showToast(R.string.collection_not_available)
+            return
+        }
+        collapseSearchView()
+        viewModel.collection = collection
+    }
+
+    override fun observeCurrentCollection(
+        owner: LifecycleOwner,
+        observer: (FileCollection?) -> Unit
+    ) {
+        viewModel.collectionLiveData.observe(owner, observer)
+    }
 
     override fun navigateToRoot(path: Path) {
         collapseSearchView()
@@ -1625,6 +1785,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             "me.zhanghai.android.files.intent.action.VIEW_DOWNLOADS"
 
         private const val IMAGE_VIEWER_ACTIVITY_PATH_LIST_SIZE_MAX = 1000
+
+        // These don't make sense when a collection is shown instead of the current path.
+        private val CURRENT_PATH_MENU_ITEM_IDS = intArrayOf(
+            R.id.action_new_task, R.id.action_navigate_up, R.id.action_navigate_to,
+            R.id.action_share, R.id.action_copy_path, R.id.action_open_in_terminal,
+            R.id.action_add_bookmark, R.id.action_create_shortcut
+        )
     }
 
     private class RequestAllFilesAccessContract : ActivityResultContract<Unit, Boolean>() {
@@ -1665,7 +1832,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         val contentLayout: ViewGroup,
         val progress: ProgressBar,
         val errorText: TextView,
-        val emptyView: View,
+        val emptyView: TextView,
         val swipeRefreshLayout: SwipeRefreshLayout,
         val recyclerView: RecyclerView,
         val bottomBarLayout: ViewGroup,
