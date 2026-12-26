@@ -15,7 +15,6 @@ import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import java8.nio.file.Paths
 import java.io.File
 import java.text.Collator
 import me.zhanghai.android.files.R
@@ -24,9 +23,7 @@ import me.zhanghai.android.files.filejob.FileJobService
 import me.zhanghai.android.files.ui.TileItem
 import me.zhanghai.android.files.ui.TileListFragment
 import me.zhanghai.android.files.util.StatefulLoader
-import me.zhanghai.android.files.util.showToast
 import me.zhanghai.android.files.util.startActivitySafe
-import me.zhanghai.android.libarchive.Archive
 
 class AppsFragment : TileListFragment() {
     private val viewModel by viewModels<AppsViewModel>()
@@ -98,7 +95,6 @@ class AppsFragment : TileListFragment() {
             @Suppress("DEPRECATION")
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Apps"
         )
-        directory.mkdirs()
         val versionName = try {
             packageManager.getPackageInfo(applicationInfo.packageName, 0).versionName
         } catch (e: Exception) {
@@ -106,23 +102,12 @@ class AppsFragment : TileListFragment() {
         }
         val baseName = listOfNotNull(app.label, versionName).joinToString("_")
             .replace(Regex("[/\\\\:*?\"<>|\\p{Cntrl}]"), "_")
-        val splitPaths = applicationInfo.splitSourceDirs
-        val context = requireContext()
-        val target: File
-        if (splitPaths.isNullOrEmpty()) {
-            target = File(directory, "$baseName.apk")
-            FileJobService.save(
-                Paths.get(applicationInfo.sourceDir), Paths.get(target.path), context
-            )
-        } else {
-            // An app that was installed as a set of split APKs only works with all of them.
-            target = File(directory, "$baseName.apks")
-            FileJobService.archive(
-                (listOf(applicationInfo.sourceDir) + splitPaths).map { Paths.get(it) },
-                Paths.get(target.path), Archive.FORMAT_ZIP, Archive.FILTER_NONE, null, context
-            )
-        }
-        showToast(getString(R.string.apps_back_up_started_format, target.path))
+        val apks = (listOf(applicationInfo.sourceDir) +
+            (applicationInfo.splitSourceDirs ?: emptyArray())).map { File(it) }
+        val extension = if (apks.size == 1) "apk" else "apks"
+        FileJobService.backUpApp(
+            apks, File(directory, "$baseName.$extension"), requireContext()
+        )
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {

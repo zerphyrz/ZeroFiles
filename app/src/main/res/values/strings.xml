@@ -842,7 +842,7 @@
     <string name="apps_info">App info</string>
     <string name="apps_uninstall">Uninstall</string>
     <string name="apps_back_up">Back up to Download/Apps</string>
-    <string name="apps_back_up_started_format">Backing up to %1$s</string>
+    <string name="apps_back_up_success_format">Backed up to %1$s</string>
     <string name="analyzer_title">Storage analyzer</string>
     <string name="analyzer_empty">This folder is empty</string>
     <string name="analyzer_loading">Calculating sizes…</string>

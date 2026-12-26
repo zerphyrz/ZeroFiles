@@ -13,6 +13,7 @@ import androidx.annotation.MainThread
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import java8.nio.file.Path
+import java.io.File
 import me.zhanghai.android.files.trash.TrashEntry
 import me.zhanghai.android.files.file.MimeType
 import me.zhanghai.android.files.provider.common.PosixFileModeBit
@@ -192,6 +193,10 @@ class FileJobService : Service() {
             context: Context
         ) {
             startJob(SetFileSeLinuxContextJob(path, seLinuxContext, recursive), context)
+        }
+
+        fun backUpApp(apks: List<File>, target: File, context: Context) {
+            startJob(BackUpAppFileJob(apks, target), context)
         }
 
         fun trash(paths: List<Path>, context: Context) {
